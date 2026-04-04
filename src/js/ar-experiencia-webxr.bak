@@ -1,0 +1,148 @@
+// js/ar-experiencia.js
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+export class ExperienciaAR {
+  constructor(canvasId) {
+    // Obtener canvas
+    this.canvas = document.getElementById(canvasId);
+    
+    // Crear escena
+    this.escena = new THREE.Scene();
+    this.escena.background = new THREE.Color(0x87CEEB); // Cielo azul
+
+    // Crear renderizador
+    this.renderer = new THREE.WebGLRenderer({ 
+      canvas: this.canvas,
+      antialias: true,
+      alpha: true 
+    });
+    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.shadowMap.enabled = true;
+
+    // Crear cámara
+    this.camara = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    this.camara.position.set(0, 0, 3);
+
+    // Loader para modelos 3D
+    this.loaderGLTF = new GLTFLoader();
+
+    // Variable para el modelo actual
+    this.modeloActual = null;
+
+    // Manejar resize
+    window.addEventListener('resize', () => this.onWindowResize());
+  }
+
+  configurarIluminacion() {
+    // Limpiar luces anteriores
+    this.escena.children = this.escena.children.filter(
+      child => !(child instanceof THREE.Light)
+    );
+
+    // Luz ambiente (cielo)
+    const luzAmbiente = new THREE.AmbientLight(0xffffff, 0.6);
+    this.escena.add(luzAmbiente);
+
+    // Luz direccional (sol)
+    const luzSol = new THREE.DirectionalLight(0xfdd835, 1);
+    luzSol.position.set(10, 10, 10);
+    luzSol.castShadow = true;
+    
+    // Configurar sombras
+    luzSol.shadow.mapSize.width = 2048;
+    luzSol.shadow.mapSize.height = 2048;
+    luzSol.shadow.camera.left = -20;
+    luzSol.shadow.camera.right = 20;
+    luzSol.shadow.camera.top = 20;
+    luzSol.shadow.camera.bottom = -20;
+    
+    this.escena.add(luzSol);
+
+    // Luz de relleno
+    const luzRelleno = new THREE.PointLight(0xffffff, 0.3);
+    luzRelleno.position.set(-10, 5, -10);
+    this.escena.add(luzRelleno);
+  }
+
+  async cargarModelo(rutaModelo, coordenadas) {
+    try {
+      // Eliminar modelo anterior si existe
+      if (this.modeloActual) {
+        this.escena.remove(this.modeloActual);
+      }
+
+      // Cargar nuevo modelo
+      const datos = await this.loaderGLTF.loadAsync(rutaModelo);
+      this.modeloActual = datos.scene;
+
+      // Aplicar geometría
+      this.modeloActual.position.set(
+        coordenadas.x,
+        coordenadas.y,
+        coordenadas.z
+      );
+
+      this.modeloActual.scale.set(
+        coordenadas.escala,
+        coordenadas.escala,
+        coordenadas.escala
+      );
+
+      this.modeloActual.rotation.y = coordenadas.rotacion;
+
+      // Habilitar sombras en todos los meshes
+      this.modeloActual.traverse((child) => {
+        if (child instanceof THREE.Mesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+        }
+      });
+
+      this.escena.add(this.modeloActual);
+
+      // Iniciar animación
+      this.animar();
+
+      return this.modeloActual;
+    } catch (error) {
+      console.error('Error cargando modelo:', error);
+    }
+  }
+
+  animar() {
+    const animate = () => {
+      requestAnimationFrame(animate);
+
+      // Rotación suave del modelo
+      if (this.modeloActual) {
+        this.modeloActual.rotation.y += 0.01;
+      }
+
+      this.renderer.render(this.escena, this.camara);
+    };
+    animate();
+  }
+
+  onWindowResize() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    this.camara.aspect = width / height;
+    this.camara.updateProjectionMatrix();
+    this.renderer.setSize(width, height);
+  }
+
+  limpiar() {
+    if (this.modeloActual) {
+      this.escena.remove(this.modeloActual);
+      this.modeloActual = null;
+    }
+  }
+}

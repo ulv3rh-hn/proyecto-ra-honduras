@@ -1,0 +1,224 @@
+// js/mapa-interactivo.js
+// Versión mejorada con mapeo de SVG a datos
+
+import { ExperienciaARWebXR } from './ar-experiencia-webxr.js';
+import { obtenerDepartamento } from './departamentos.js';
+
+// ========================================
+// ✅ MAPEO: Nombres SVG → IDs en departamentos.js
+// ========================================
+// Los paths en el SVG tienen title="Cortés"
+// Los datos en departamentos.js tienen clave "cortes"
+// Este mapeo conecta ambos
+
+const MAPEO_DEPTOS = {
+  'Atlántida': 'atlantida',
+  'Cortés': 'cortes',
+  'Comayagua': 'comayagua',
+  'Francisco Morazán': 'francisco_morazan',
+  'Yoro': 'yoro',
+  'Olancho': 'olancho',
+  'Santa Bárbara': 'santa_barbara',
+  'Copán': 'copan',
+  'Lempira': 'lempira',
+  'Intibucá': 'intibuca',
+  'La Paz': 'la_paz',
+  'Choluteca': 'choluteca',
+  'Valle': 'valle',
+  'El Paraíso': 'el_paraiso',
+  'Ocotepeque': 'ocotepeque',
+  'Gracias a Dios': 'gracias_a_dios',
+  'Colón': 'colon',
+  'Islas de la Bahía': 'islas_bahia'
+};
+
+// ========================================
+// CLASE MAPA INTERACTIVO
+// ========================================
+
+export class MapaInteractivo {
+  constructor() {
+    console.log('🗺️ Inicializando Mapa Interactivo');
+    
+    this.mapaContainer = document.getElementById('mapa-container');
+    this.arContainer = document.getElementById('ar-container');
+    
+    // Obtener TODOS los departamentos (path)
+    this.departamentos = document.querySelectorAll('.departamento');
+    
+    console.log(`✅ Se encontraron ${this.departamentos.length} departamentos`);
+    
+    // Crear experiencia AR
+    this.ar = new ExperienciaARWebXR('canvas-3d');
+
+    // Agregar event listeners
+    this.agregarEventListeners();
+  }
+
+  /**
+   * Obtener el ID del departamento desde el SVG
+   * El SVG tiene id="cortes" o title="Cortés"
+   * Este método busca el ID correcto
+   */
+  obtenerIdDepartamento(pathElement) {
+    // Método 1: El path ya tiene id directamente (id="cortes")
+    if (pathElement.id) {
+      return pathElement.id;
+    }
+    
+    // Método 2: Buscar por title del path (title="Cortés") y convertir
+    const titulo = pathElement.getAttribute('title');
+    if (titulo && MAPEO_DEPTOS[titulo]) {
+      return MAPEO_DEPTOS[titulo];
+    }
+    
+    // Método 3: Buscar por data-departamento
+    const dataDepto = pathElement.getAttribute('data-departamento');
+    if (dataDepto) {
+      return dataDepto;
+    }
+    
+    console.warn('⚠️ No se pudo obtener ID del path:', pathElement);
+    return null;
+  }
+
+  agregarEventListeners() {
+    // Iterar sobre CADA departamento
+    this.departamentos.forEach(dpto => {
+      
+      // EVENTO: Click en departamento
+      dpto.addEventListener('click', (e) => {
+        const pathClickeado = e.target;
+        
+        // ✅ Obtener el ID usando el método mejorado
+        const idDpto = this.obtenerIdDepartamento(pathClickeado);
+        
+        if (!idDpto) {
+          console.error('❌ No se pudo obtener ID del departamento');
+          return;
+        }
+        
+        console.log('🎯 Click en:', idDpto);
+        
+        this.seleccionarDepartamento(idDpto);
+        this.prepararAR(idDpto);
+      });
+
+      // EVENTO: Mouse encima (hover)
+      dpto.addEventListener('mouseover', (e) => {
+        const idDpto = this.obtenerIdDepartamento(e.target);
+        console.log('🖱️ Hover en:', idDpto);
+        e.target.style.opacity = '0.8';
+        e.target.style.cursor = 'pointer';
+      });
+
+      // EVENTO: Mouse fuera
+      dpto.addEventListener('mouseout', (e) => {
+        e.target.style.opacity = '1';
+      });
+    });
+
+    // Botón iniciar AR
+    const btnAR = document.getElementById('btn-start-ar');
+    if (btnAR) {
+      btnAR.addEventListener('click', () => this.iniciarAR());
+    }
+
+    // Botón cerrar AR
+    const btnCerrar = document.getElementById('cerrar-ar');
+    if (btnCerrar) {
+      btnCerrar.addEventListener('click', () => this.cerrarAR());
+    }
+  }
+
+  seleccionarDepartamento(idDpto) {
+    // Remover "activo" de todos
+    this.departamentos.forEach(d => d.classList.remove('activo'));
+    
+    // Agregar "activo" al seleccionado
+    // Buscar por ID directo o por data-departamento
+    this.departamentos.forEach(d => {
+      const idDelPath = this.obtenerIdDepartamento(d);
+      if (idDelPath === idDpto) {
+        d.classList.add('activo');
+        console.log('✅ Departamento seleccionado visualmente:', idDpto);
+      }
+    });
+  }
+
+  async prepararAR(idDepartamento) {
+    console.log(`\n📍 Preparando AR para: ${idDepartamento}`);
+    
+    // ✅ Obtener datos usando el ID
+    const datos = obtenerDepartamento(idDepartamento);
+    
+    if (!datos) {
+      console.error('❌ Departamento no encontrado:', idDepartamento);
+      console.error('   Verifica que existe en departamentos.js con clave:', idDepartamento);
+      alert(`Error: Departamento "${idDepartamento}" no configurado en datos`);
+      return;
+    }
+
+    console.log('✅ Datos encontrados:');
+    console.log('   Nombre:', datos.nombre);
+    console.log('   Atracción:', datos.atraccion);
+    console.log('   Modelo:', datos.modelo3d);
+
+    // Mostrar panel AR
+    this.mapaContainer.style.display = 'none';
+    this.arContainer.style.display = 'block';
+
+    // Actualizar información
+    document.getElementById('nombre-atracion').textContent = datos.atraccion;
+    document.getElementById('descripcion-atracion').textContent = datos.descripcion;
+
+    // Cargar modelo 3D
+    console.log('📦 Cargando modelo 3D...');
+    try {
+      await this.ar.cargarModelo(datos.modelo3d, datos.coordenadas);
+      console.log('✅ Modelo cargado exitosamente\n');
+    } catch (error) {
+      console.error('❌ Error cargando modelo:', error);
+      alert('Error cargando el modelo 3D: ' + error.message);
+    }
+  }
+
+  async iniciarAR() {
+    console.log('🎬 Iniciando sesión AR');
+    
+    try {
+      if (!navigator.xr) {
+        alert('⚠️ WebXR no disponible. Intenta en:\n- Android 7+ (Chrome)\n- iPhone 12+ (Safari)');
+        return;
+      }
+
+      const soportado = await navigator.xr.isSessionSupported('immersive-ar');
+      
+      if (!soportado) {
+        alert('⚠️ Este dispositivo no soporta RA');
+        return;
+      }
+
+      console.log('✅ Iniciando sesión AR...');
+      await this.ar.iniciarSessionAR();
+      document.getElementById('btn-start-ar').style.display = 'none';
+      console.log('✅ Sesión AR iniciada\n');
+
+    } catch (error) {
+      console.error('❌ Error:', error);
+      alert('Error: ' + error.message);
+    }
+  }
+
+  cerrarAR() {
+    console.log('🛑 Cerrando AR y volviendo al mapa\n');
+    
+    this.ar.limpiar();
+    this.mapaContainer.style.display = 'block';
+    this.arContainer.style.display = 'none';
+    document.getElementById('btn-start-ar').style.display = 'block';
+    
+    // Remover selección
+    this.departamentos.forEach(d => d.classList.remove('activo'));
+  }
+}

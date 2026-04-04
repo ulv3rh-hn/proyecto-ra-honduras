@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🏛️ Mesoamérica en Realidad Aumentada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b69 40%, #11998e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            padding: 24px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 24px 20px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, background 0.2s;
+            cursor: pointer;
+        }
+
+        .card:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .card-text h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-text p {
+            font-size: 0.8rem;
+            opacity: 0.75;
+            line-height: 1.4;
+        }
+
+        .card-arrow {
+            margin-left: auto;
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+
+        .instrucciones {
+            margin-top: 36px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 14px;
+            padding: 16px 20px;
+            font-size: 0.8rem;
+            opacity: 0.8;
+            max-width: 360px;
+            width: 100%;
+            line-height: 1.6;
+        }
+
+        .instrucciones strong {
+            opacity: 1;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logo">🗺️</div>
+    <h1>Mesoamérica en AR</h1>
+    <p class="subtitle">Realidad Aumentada · UTH Computacion Grafica y Visual</p>
+
+    <div class="cards">
+
+        <a href="centroamerica.html" class="card">
+            <div class="card-icon">🌎</div>
+            <div class="card-text">
+                <h2>Centroamérica y sus Culturas</h2>
+                <p>Banderas y herencia mesoamericana de cada país</p>
+            </div>
+            <div class="card-arrow">›</div>
+        </a>
+
+        <a href="culturas.html" class="card">
+            <div class="card-icon">🏛️</div>
+            <div class="card-text">
+                <h2>Las 7 Culturas Mesoamericanas</h2>
+                <p>Olmeca, Maya, Teotihuacana, Zapoteca, Mixteca, Tolteca y Mexica</p>
+            </div>
+            <div class="card-arrow">›</div>
+        </a>
+
+    </div>
+
+    <div class="instrucciones">
+        <strong>📋 ¿Cómo usar?</strong>
+        1. Elige una de las dos experiencias<br>
+        2. Permite el acceso a la cámara<br>
+        3. Apunta al mapa de Mesoamérica impreso<br>
+        4. ¡Los modelos 3D aparecerán sobre el mapa!
+    </div>
+
+</body>
+
+</html>

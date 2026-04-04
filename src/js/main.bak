@@ -1,0 +1,13 @@
+// js/main.js
+
+import { MapaInteractivo } from './mapa-interactivo.js';
+
+// Esperar a que el DOM cargue
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('🗺️ Inicializando aplicación AR...');
+  
+  // Crear instancia del mapa interactivo
+  const mapa = new MapaInteractivo();
+  
+  console.log('✅ Aplicación lista');
+});

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.baks
+.DS_Store
+Thumbs.db

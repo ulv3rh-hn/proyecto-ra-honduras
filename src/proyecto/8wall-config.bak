@@ -1,0 +1,5 @@
+// Inicializar sesión AR
+const session = await XR8.createSession({
+  requiredFeatures: ['dom-overlay', 'dom-overlay-for-handheld'],
+  domOverlay: { root: document.body }
+});

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(curl -L \"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js\" -o \"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/external/mindar-image-aframe.prod.js\")",
+      "Bash(npm run:*)",
+      "Bash(xxd 'C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/src/assets/copan.mind')",
+      "Bash(curl -L \"https://aframe.io/releases/1.4.0/aframe.min.js\" -o \"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/external/aframe.min.js\")",
+      "Bash(node -e \":*)",
+      "Bash(\"C:/Program Files/Inkscape/bin/inkscape.exe\" \"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/src/assets/copan-detalle.svg\" --export-type=png --export-filename=\"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/src/assets/copan-detalle.png\" --export-width=1036 --export-height=618)",
+      "Bash(\"C:/Program Files/Inkscape/bin/inkscape.exe\" \"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/src/assets/mapa.svg\" --export-type=png --export-filename=\"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/src/assets/mapa.png\" --export-width=1036 --export-height=618)",
+      "Bash(__NEW_LINE_f96a8acea50b5ae8__ \"C:/Program Files/Inkscape/bin/inkscape.exe\" \"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/src/assets/copan-detalle.svg\" --export-type=png --export-filename=\"C:/Users/Cruzadi1/Documents/8th Wall/proyecto-ra-honduras/src/assets/copan-detalle.png\" --export-width=1036 --export-height=618)"
+    ]
+  }
+}

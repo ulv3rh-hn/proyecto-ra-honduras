@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🌎 Centroamérica y sus Culturas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="external/aframe.min.js"></script>
+    <script src="external/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+
+    <!-- ═══ HUD ═══ -->
+    <div id="ar-hud" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:16px;box-sizing:border-box;">
+
+        <!-- Barra superior -->
+        <div style="display:flex;align-items:center;gap:10px;">
+            <a href="index.html" style="pointer-events:auto;background:rgba(0,0,0,0.6);color:white;border:none;border-radius:10px;padding:8px 14px;font-size:14px;text-decoration:none;backdrop-filter:blur(5px);">← Menú</a>
+            <div style="background:rgba(0,0,0,0.6);color:white;padding:8px 14px;border-radius:10px;font-family:sans-serif;font-size:13px;font-weight:bold;backdrop-filter:blur(5px);">
+                🌎 Centroamérica
+            </div>
+        </div>
+
+        <!-- Instrucción de escaneo -->
+        <div id="scanning-instruction" style="background:rgba(0,0,0,0.7);color:white;padding:10px 16px;border-radius:12px;text-align:center;font-family:sans-serif;backdrop-filter:blur(5px);align-self:center;">
+            <p style="margin:0;font-size:13px;">🔍 Apunta al mapa de Centroamérica</p>
+        </div>
+
+        <!-- Panel de info — se ajusta al contenido -->
+        <div id="panel-detalle" style="display:none;background:rgba(255,255,255,0.95);color:#222;padding:12px 16px;border-radius:14px;font-family:sans-serif;pointer-events:auto;box-shadow:0 4px 20px rgba(0,0,0,0.2);align-self:flex-start;">
+            <h2 id="det-nombre"    style="margin:0 0 2px 0;color:#1565C0;font-size:1rem;white-space:nowrap;"></h2>
+            <p  id="det-atraccion" style="margin:0 0 8px 0;font-size:11px;color:#666;"></p>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:11px;line-height:1.5;">
+                <span style="color:#888;">🏛️</span> <span id="det-cabecera"></span>
+                <span style="color:#888;">🌐</span> <span id="det-poblacion"></span>
+                <span style="color:#888;">⭐</span> <span id="det-dato"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="bundle.js"></script>
+
+    <a-scene mindar-image="imageTargetSrc: assets/mapa_mesoamerica.mind; autoStart: true;"
+        color-space="sRGB" renderer="colorManagement: true;"
+        vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+
+        <a-assets>
+            <a-asset-item id="bandera-mexico"     src="assets/Modelos-3d/flag/mexico_flag.glb"></a-asset-item>
+            <a-asset-item id="bandera-guatemala"  src="assets/Modelos-3d/flag/guatemala_flag.glb"></a-asset-item>
+            <a-asset-item id="bandera-honduras"   src="assets/Modelos-3d/flag/honduras_flag.glb"></a-asset-item>
+            <a-asset-item id="bandera-elsalvador" src="assets/Modelos-3d/flag/ei_salvador_flag.glb"></a-asset-item>
+            <a-asset-item id="bandera-nicaragua"  src="assets/Modelos-3d/flag/nicaragua_flag.glb"></a-asset-item>
+            <a-asset-item id="bandera-costarica"  src="assets/Modelos-3d/flag/costa_rica_flag.glb"></a-asset-item>
+        </a-assets>
+
+        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+        <a-light type="directional" color="#ffffff" intensity="1.5" position="1 2 1"></a-light>
+        <a-light type="ambient"     color="#ffffff" intensity="0.6"></a-light>
+
+        <a-entity mindar-image-target="targetIndex: 0" mapa-centroamerica>
+
+            <!-- MÉXICO -->
+            <a-entity gltf-model="#bandera-mexico" scale="0.00003 0.00003 0.00003" position="0.03 -0.06 0.1"
+                animation="property: rotation; from: 0 -20 0; to: 0 20 0; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine">
+            </a-entity>
+
+            <!-- GUATEMALA -->
+            <a-entity gltf-model="#bandera-guatemala" scale="0.00433 0.00433 0.00433" position="0.13 -0.07 0.1"
+                animation="property: rotation; from: 0 -20 0; to: 0 20 0; dir: alternate; loop: true; dur: 2000; easing: easeInOutSine">
+            </a-entity>
+
+            <!-- HONDURAS -->
+            <a-entity gltf-model="#bandera-honduras" scale="0.00433 0.00433 0.00433" position="0.19 -0.08 0.1"
+                animation="property: rotation; from: 0 -20 0; to: 0 20 0; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine">
+            </a-entity>
+
+            <!-- EL SALVADOR -->
+            <a-entity gltf-model="#bandera-elsalvador" scale="0.00361 0.00361 0.00361" position="0.15 -0.1 0.1"
+                animation="property: rotation; from: 0 -20 0; to: 0 20 0; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine">
+            </a-entity>
+
+            <!-- NICARAGUA -->
+            <a-entity gltf-model="#bandera-nicaragua" scale="0.00361 0.00361 0.00361" position="0.23 -0.12 0.1"
+                animation="property: rotation; from: 0 -20 0; to: 0 20 0; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine">
+            </a-entity>
+
+            <!-- COSTA RICA -->
+            <a-entity gltf-model="#bandera-costarica" scale="0.00361 0.00361 0.00361" position="0.24 -0.16 0.1"
+                animation="property: rotation; from: 0 -20 0; to: 0 20 0; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine">
+            </a-entity>
+
+        </a-entity>
+
+    </a-scene>
+
+</body>
+</html>

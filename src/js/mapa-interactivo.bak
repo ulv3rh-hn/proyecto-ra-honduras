@@ -1,0 +1,309 @@
+// js/mapa-interactivo.js
+// VERSIÓN FUNCIONAL CON SVG REAL
+
+import { ExperienciaARWebXR } from './ar-experiencia-webxr.js';
+import { obtenerDepartamento } from './departamentos.js';
+
+// ========================================
+// MAPEO DE NOMBRES SVG A IDs DE DATOS
+// ========================================
+const mapaoDeptosNombresAIds = {
+  'Atlántida': 'atlantida',
+  'Cortés': 'cortes',
+  'Comayagua': 'comayagua',
+  'Francisco Morazán': 'francisco_morazan',
+  'Yoro': 'yoro',
+  'Olancho': 'olancho',
+  'Santa Bárbara': 'santa_barbara',
+  'Copán': 'copan',
+  'Lempira': 'lempira',
+  'Intibucá': 'intibuca',
+  'La Paz': 'la_paz',
+  'Choluteca': 'choluteca',
+  'Valle': 'valle',
+  'El Paraíso': 'el_paraiso',
+  'Ocotepeque': 'ocotepeque',
+  'Gracias a Dios': 'gracias_a_dios',
+  'Colón': 'colon',
+  'Islas de la Bahía': 'islas_bahia'
+};
+
+export class MapaInteractivo {
+  constructor() {
+    console.log('🗺️ Inicializando Mapa Interactivo');
+    
+    this.mapaContainer = document.getElementById('mapa-container');
+    this.arContainer = document.getElementById('ar-container');
+    
+    // Crear experiencia AR
+    this.ar = new ExperienciaARWebXR('canvas-3d');
+
+    // Cargar el SVG
+    this.cargarSVG();
+  }
+
+  // ========================================
+  // CARGAR SVG DESDE ARCHIVO
+  // ========================================
+  async cargarSVG() {
+    try {
+      console.log('📦 Cargando SVG...');
+      
+      // Opción 1: Cargar desde archivo
+      const response = await fetch('assets/mapa-honduras.svg');
+      
+      if (!response.ok) {
+        throw new Error(`Error cargando SVG: ${response.status}`);
+      }
+      
+      const svgContent = await response.text();
+      
+      // Inyectar SVG en el DOM
+      const svgWrapper = document.getElementById('svg-wrapper');
+      if (svgWrapper) {
+        svgWrapper.innerHTML = svgContent;
+      } else {
+        // Si no existe svg-wrapper, crear un contenedor
+        const container = this.mapaContainer.querySelector('#mapa-placeholder');
+        if (container) {
+          container.innerHTML = svgContent;
+        }
+      }
+      
+      console.log('✅ SVG cargado correctamente');
+      
+      // Ahora que el SVG está en el DOM, obtener los paths
+      this.inicializarDepartamentos();
+      
+    } catch (error) {
+      console.error('❌ Error cargando SVG:', error);
+      alert('Error cargando el mapa: ' + error.message);
+    }
+  }
+
+  // ========================================
+  // INICIALIZAR DEPARTAMENTOS (PATHS DEL SVG)
+  // ========================================
+  inicializarDepartamentos() {
+    console.log('🎯 Inicializando departamentos del SVG...');
+    
+    // Obtener todos los paths con fill="#E6E6E6" (los departamentos)
+    this.departamentos = document.querySelectorAll('svg path[fill="#E6E6E6"]');
+    
+    console.log(`✅ Se encontraron ${this.departamentos.length} departamentos`);
+    
+    if (this.departamentos.length === 0) {
+      console.warn('⚠️ No se encontraron paths con fill="#E6E6E6"');
+      console.warn('Intentando con selectores alternativos...');
+      
+      // Intenta otros selectores
+      this.departamentos = document.querySelectorAll('svg path');
+      console.log(`✅ Se encontraron ${this.departamentos.length} paths en total`);
+    }
+    
+    // Agregar event listeners
+    this.agregarEventListeners();
+  }
+
+  // ========================================
+  // EXTRAER NOMBRE DEL PATH
+  // ========================================
+  obtenerNombreDepartamento(pathElement) {
+    // Buscar el título en diferentes lugares
+    let titulo = pathElement.getAttribute('title');
+    
+    if (!titulo) {
+      const titleElement = pathElement.querySelector('title');
+      if (titleElement) {
+        titulo = titleElement.textContent;
+      }
+    }
+    
+    if (!titulo) {
+      // Intentar desde data-nombre
+      titulo = pathElement.getAttribute('data-nombre');
+    }
+    
+    return titulo ? titulo.trim() : null;
+  }
+
+  // ========================================
+  // CONVERTIR NOMBRE A ID
+  // ========================================
+  obtenerIdDepartamento(nombreSVG) {
+    const id = mapaoDeptosNombresAIds[nombreSVG];
+    
+    if (!id) {
+      console.warn(`⚠️ No se encontró mapeo para: "${nombreSVG}"`);
+      return null;
+    }
+    
+    return id;
+  }
+
+  // ========================================
+  // AGREGAR EVENT LISTENERS
+  // ========================================
+  agregarEventListeners() {
+    console.log('🎧 Agregando event listeners a departamentos...');
+    
+    this.departamentos.forEach((path, index) => {
+      
+      // Obtener nombre del SVG
+      const nombreSVG = this.obtenerNombreDepartamento(path);
+      
+      if (!nombreSVG) {
+        console.warn(`⚠️ Path ${index} sin nombre`);
+        return;
+      }
+      
+      // Obtener ID del departamento
+      const idDepartamento = this.obtenerIdDepartamento(nombreSVG);
+      
+      if (!idDepartamento) {
+        console.warn(`⚠️ No se pudo mapear: ${nombreSVG}`);
+        return;
+      }
+      
+      // Guardar en atributo data
+      path.setAttribute('data-id', idDepartamento);
+      path.setAttribute('data-nombre', nombreSVG);
+      
+      // CLICK EVENT
+      path.addEventListener('click', (e) => {
+        console.log('🎯 CLICK en:', nombreSVG, '| ID:', idDepartamento);
+        this.seleccionarDepartamento(path, idDepartamento, nombreSVG);
+      });
+
+      // HOVER EVENTS
+      path.addEventListener('mouseover', (e) => {
+        path.style.opacity = '0.8';
+        path.style.cursor = 'pointer';
+      });
+
+      path.addEventListener('mouseout', (e) => {
+        path.style.opacity = '1';
+      });
+    });
+
+    console.log('✅ Event listeners agregados');
+    
+    // Agregar listeners a botones
+    this.agregarListenersBotones();
+  }
+
+  // ========================================
+  // LISTENERS DE BOTONES
+  // ========================================
+  agregarListenersBotones() {
+    const btnAR = document.getElementById('btn-start-ar');
+    if (btnAR) {
+      btnAR.addEventListener('click', () => this.iniciarAR());
+    }
+
+    const btnCerrar = document.getElementById('cerrar-ar');
+    if (btnCerrar) {
+      btnCerrar.addEventListener('click', () => this.cerrarAR());
+    }
+  }
+
+  // ========================================
+  // SELECCIONAR DEPARTAMENTO
+  // ========================================
+  seleccionarDepartamento(pathElement, idDepartamento, nombreSVG) {
+    console.log(`\n📍 SELECCIONANDO: ${nombreSVG}`);
+    
+    // Remover clase activo de todos
+    this.departamentos.forEach(d => d.classList.remove('activo'));
+    
+    // Agregar clase activo al seleccionado
+    pathElement.classList.add('activo');
+    pathElement.style.fill = '#ff6b6b';
+    
+    // Preparar AR
+    this.prepararAR(idDepartamento);
+  }
+
+  // ========================================
+  // PREPARAR EXPERIENCIA AR
+  // ========================================
+  async prepararAR(idDepartamento) {
+    console.log(`🎬 PREPARANDO AR para: ${idDepartamento}`);
+    
+    // Obtener datos
+    const datos = obtenerDepartamento(idDepartamento);
+    
+    if (!datos) {
+      console.error(`❌ No se encontraron datos para: ${idDepartamento}`);
+      alert('Error: Departamento no configurado');
+      return;
+    }
+
+    console.log('✅ Datos encontrados:', datos);
+
+    // Mostrar panel AR
+    this.mapaContainer.style.display = 'none';
+    this.arContainer.style.display = 'block';
+
+    // Actualizar información
+    document.getElementById('nombre-atracion').textContent = datos.atraccion;
+    document.getElementById('descripcion-atracion').textContent = datos.descripcion;
+
+    // Cargar modelo 3D
+    console.log(`📦 Cargando modelo: ${datos.modelo3d}`);
+    try {
+      await this.ar.cargarModelo(datos.modelo3d, datos.coordenadas);
+      console.log('✅ Modelo cargado');
+    } catch (error) {
+      console.error('❌ Error cargando modelo:', error);
+      alert('Error cargando modelo 3D: ' + error.message);
+    }
+  }
+
+  // ========================================
+  // INICIAR SESIÓN AR
+  // ========================================
+  async iniciarAR() {
+    console.log('🎬 Iniciando sesión AR');
+    
+    try {
+      if (!navigator.xr) {
+        alert('⚠️ WebXR no disponible en este navegador.\n\nIntenta en:\n- Android 7+ (Chrome)\n- iPhone 12+ (Safari)');
+        return;
+      }
+
+      const soportado = await navigator.xr.isSessionSupported('immersive-ar');
+      
+      if (!soportado) {
+        alert('⚠️ Este dispositivo no soporta RA');
+        return;
+      }
+
+      console.log('✅ Iniciando sesión AR...');
+      await this.ar.iniciarSessionAR();
+      document.getElementById('btn-start-ar').style.display = 'none';
+
+    } catch (error) {
+      console.error('❌ Error:', error);
+      alert('Error: ' + error.message);
+    }
+  }
+
+  // ========================================
+  // CERRAR AR
+  // ========================================
+  cerrarAR() {
+    console.log('🛑 Cerrando AR');
+    
+    this.ar.limpiar();
+    this.mapaContainer.style.display = 'block';
+    this.arContainer.style.display = 'none';
+    document.getElementById('btn-start-ar').style.display = 'block';
+    
+    // Remover selección
+    this.departamentos.forEach(d => {
+      d.classList.remove('activo');
+      d.style.fill = '#E6E6E6';
+    });
+  }
+}

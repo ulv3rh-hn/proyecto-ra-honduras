@@ -1,0 +1,19 @@
+// 8wall-config.js
+XR8.addCameraPipelineModule({
+  name: 'honduras-ra',
+  
+  onStart: () => {
+    console.log('AR iniciada');
+  },
+  
+  onUpdate: () => {
+    // Actualizar posición de modelos si es necesario
+  },
+  
+  onRemove: () => {
+    // Limpiar recursos
+  }
+});
+
+// Iniciar experiencia
+XR8.run();
