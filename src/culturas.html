@@ -5,421 +5,185 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>🏛️ Culturas Mesoamericanas</title>
-    <link rel="stylesheet" href="css/estilos.css">
-    <script src="external/aframe.min.js"></script>
-    <script src="external/mindar-image-aframe.prod.js"></script>
     <style>
-        /* ── Herramienta de posicionamiento ── */
-        #pos-tool {
-            position: absolute;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 20;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a2e 0%, #3e1f00 50%, #5d4037 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
-            pointer-events: auto;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            padding: 24px;
         }
 
-        #pos-info {
-            background: rgba(0, 0, 0, 0.85);
-            color: #0ff;
-            padding: 8px 16px;
+        .back-btn {
+            align-self: flex-start;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
             border-radius: 10px;
-            font-family: monospace;
-            font-size: 12px;
-            text-align: center;
-            white-space: pre;
-            line-height: 1.5;
-        }
-
-        .ctrl-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            color: white;
-            border-radius: 8px;
-            width: 44px;
-            height: 44px;
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ctrl-btn:active {
-            background: rgba(255, 255, 255, 0.35);
-        }
-
-        .ctrl-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 44px);
-            gap: 5px;
-        }
-
-        .step-row {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .step-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            border-radius: 6px;
-            padding: 5px 10px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .step-btn.active {
-            background: rgba(255, 255, 0, 0.3);
-            border-color: yellow;
-        }
-
-        #btn-next,
-        #btn-ver-todas,
-        #btn-export {
-            background: #1565C0;
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 12px;
             font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 200px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
         }
 
-        #btn-ver-todas {
-            background: #9C27B0;
+        .logo { font-size: 2.8rem; margin-bottom: 6px; text-align: center; }
+
+        h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
         }
 
-        #btn-export {
-            background: #2E7D32;
-            display: none;
+        .subtitle {
+            font-size: 0.82rem;
+            opacity: 0.65;
+            text-align: center;
+            margin-bottom: 28px;
         }
 
-        /* ── Modal exportar ── */
-        #export-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #export-modal.open {
+        .cards {
             display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
         }
 
-        #export-box {
-            background: #1e1e1e;
-            color: #ccc;
-            padding: 20px;
-            border-radius: 14px;
-            max-width: 90vw;
-            max-height: 80vh;
-            overflow-y: auto;
-            font-family: monospace;
-            font-size: 11px;
-        }
-
-        #export-box pre {
-            white-space: pre-wrap;
-            word-break: break-all;
-        }
-
-        #copy-btn,
-        #close-modal {
-            margin-top: 12px;
-            padding: 8px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        #copy-btn {
-            background: #1565C0;
+        .card {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 18px;
+            padding: 16px 18px;
+            text-decoration: none;
             color: white;
-            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.15s, background 0.15s;
         }
 
-        #close-modal {
-            background: #555;
-            color: white;
+        .card:active {
+            transform: scale(0.97);
+            background: rgba(255,255,255,0.18);
+        }
+
+        .card.disabled {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .card-icon { font-size: 2.2rem; flex-shrink: 0; }
+
+        .card-text h2 { font-size: 0.95rem; font-weight: 700; margin-bottom: 3px; }
+        .card-text p  { font-size: 0.75rem; opacity: 0.72; line-height: 1.35; }
+
+        .card-badge {
+            margin-left: auto;
+            flex-shrink: 0;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-ready {
+            background: rgba(76,175,80,0.3);
+            border: 1px solid #4CAF50;
+            color: #a5d6a7;
+        }
+
+        .badge-soon {
+            background: rgba(255,152,0,0.2);
+            border: 1px solid #FF9800;
+            color: #ffcc80;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- ═══ HUD ═══ -->
-    <div id="ar-hud"
-        style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:16px;box-sizing:border-box;">
+    <a href="index.html" class="back-btn">← Menú</a>
 
-        <div style="display:flex;align-items:center;gap:10px;">
-            <a href="index.html"
-                style="pointer-events:auto;background:rgba(0,0,0,0.6);color:white;border:none;border-radius:10px;padding:8px 14px;font-size:14px;text-decoration:none;backdrop-filter:blur(5px);">←
-                Menú</a>
-            <div
-                style="background:rgba(0,0,0,0.6);color:white;padding:8px 14px;border-radius:10px;font-family:sans-serif;font-size:13px;font-weight:bold;backdrop-filter:blur(5px);">
-                🏛️ Culturas Mesoamericanas
+    <div class="logo">🏛️</div>
+    <h1>Las 7 Culturas Mesoamericanas</h1>
+    <p class="subtitle">Selecciona una cultura y apunta al mapa correspondiente</p>
+
+    <div class="cards">
+
+        <a href="azteca.html" class="card">
+            <div class="card-icon">🗿</div>
+            <div class="card-text">
+                <h2>Mexica (Azteca)</h2>
+                <p>Tenochtitlán · 1300 – 1521 d.C.</p>
             </div>
-        </div>
+            <span class="card-badge badge-ready">Listo</span>
+        </a>
 
-        <!-- Instrucción de escaneo -->
-        <div id="scanning-instruction"
-            style="background:rgba(0,0,0,0.7);color:white;padding:10px 16px;border-radius:12px;text-align:center;font-family:sans-serif;backdrop-filter:blur(5px);align-self:center;">
-            <p style="margin:0;font-size:13px;">🔍 Apunta al mapa de la cultura</p>
-        </div>
-
-        <!-- Panel de info -->
-        <div id="panel-detalle"
-            style="display:none;background:rgba(255,255,255,0.95);color:#222;padding:12px 16px;border-radius:14px;font-family:sans-serif;pointer-events:auto;box-shadow:0 4px 20px rgba(0,0,0,0.2);align-self:flex-start;">
-            <h2 id="det-nombre" style="margin:0 0 2px 0;color:#6A1B9A;font-size:1rem;white-space:nowrap;"></h2>
-            <p id="det-atraccion" style="margin:0 0 8px 0;font-size:11px;color:#666;"></p>
-            <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:11px;line-height:1.5;">
-                <span style="color:#888;">📍</span> <span id="det-cabecera"></span>
-                <span style="color:#888;">📅</span> <span id="det-poblacion"></span>
-                <span style="color:#888;">⭐</span> <span id="det-dato"></span>
+        <a href="olmeca.html" class="card">
+            <div class="card-icon">🗿</div>
+            <div class="card-text">
+                <h2>Olmeca</h2>
+                <p>Veracruz y Tabasco · 1500 – 400 a.C.</p>
             </div>
+            <span class="card-badge badge-ready">Listo</span>
+        </a>
+
+        <div class="card disabled">
+            <div class="card-icon">🏯</div>
+            <div class="card-text">
+                <h2>Maya</h2>
+                <p>Yucatán, Guatemala, Honduras · 2000 a.C. – 1500 d.C.</p>
+            </div>
+            <span class="card-badge badge-soon">Pronto</span>
+        </div>
+
+        <div class="card disabled">
+            <div class="card-icon">🏔️</div>
+            <div class="card-text">
+                <h2>Teotihuacana</h2>
+                <p>Valle de México · 100 a.C. – 650 d.C.</p>
+            </div>
+            <span class="card-badge badge-soon">Pronto</span>
+        </div>
+
+        <div class="card disabled">
+            <div class="card-icon">⚱️</div>
+            <div class="card-text">
+                <h2>Zapoteca</h2>
+                <p>Oaxaca, México · 700 a.C. – 700 d.C.</p>
+            </div>
+            <span class="card-badge badge-soon">Pronto</span>
+        </div>
+
+        <div class="card disabled">
+            <div class="card-icon">📜</div>
+            <div class="card-text">
+                <h2>Mixteca</h2>
+                <p>Oaxaca, Puebla y Guerrero · 900 – 1521 d.C.</p>
+            </div>
+            <span class="card-badge badge-soon">Pronto</span>
+        </div>
+
+        <div class="card disabled">
+            <div class="card-icon">🗽</div>
+            <div class="card-text">
+                <h2>Tolteca</h2>
+                <p>Tula, Hidalgo · 900 – 1150 d.C.</p>
+            </div>
+            <span class="card-badge badge-soon">Pronto</span>
         </div>
 
     </div>
-
-    <!-- ═══ HERRAMIENTA DE POSICIONAMIENTO — desactivada ═══ -->
-    <div id="pos-tool" style="display:none;">
-        <div id="pos-info">cargando…</div>
-
-        <div class="ctrl-grid">
-            <div></div>
-            <button class="ctrl-btn" id="btn-up">↑</button>
-            <div></div>
-            <button class="ctrl-btn" id="btn-left">←</button>
-            <button class="ctrl-btn" id="btn-reset" title="Centrar">⊙</button>
-            <button class="ctrl-btn" id="btn-right">→</button>
-            <div></div>
-            <button class="ctrl-btn" id="btn-down">↓</button>
-            <div></div>
-        </div>
-
-        <!-- Profundidad Z -->
-        <div class="step-row">
-            <button class="ctrl-btn" id="btn-z-in" style="width:36px;height:36px;font-size:16px;">⬆︎</button>
-            <span style="color:white;font-size:12px;font-family:monospace;">Z (prof)</span>
-            <button class="ctrl-btn" id="btn-z-out" style="width:36px;height:36px;font-size:16px;">⬇︎</button>
-        </div>
-
-        <!-- Escala -->
-        <div class="step-row">
-            <button class="ctrl-btn" id="btn-s-down" style="width:36px;height:36px;font-size:18px;">−</button>
-            <span style="color:white;font-size:12px;font-family:monospace;">Escala</span>
-            <button class="ctrl-btn" id="btn-s-up" style="width:36px;height:36px;font-size:18px;">+</button>
-        </div>
-
-        <!-- Paso de movimiento -->
-        <div class="step-row">
-            <span style="color:white;font-size:12px;">Paso:</span>
-            <button class="step-btn active" data-step="0.05">0.05</button>
-            <button class="step-btn" data-step="0.02">0.02</button>
-            <button class="step-btn" data-step="0.01">0.01</button>
-            <button class="step-btn" data-step="0.005">0.005</button>
-        </div>
-
-        <button id="btn-next">→ Siguiente</button>
-        <button id="btn-ver-todas">👁️ Ver todos</button>
-        <button id="btn-export">📋 Copiar posiciones</button>
-    </div>
-
-    <!-- Modal exportar -->
-    <div id="export-modal">
-        <div id="export-box">
-            <pre id="export-code"></pre>
-            <button id="copy-btn">📋 Copiar al portapapeles</button>
-            <button id="close-modal">✕ Cerrar</button>
-        </div>
-    </div>
-
-    <script src="bundle.js"></script>
-
-    <!--
-      TARGETS — cada cultura tiene su propio .mind:
-        0 → zona_cultura_azteca.mind  (Mexica/Azteca)
-        1 → zona_cultura_maya.mind    (pendiente)
-        2 → zona_cultura_olmeca.mind  (pendiente)
-        ...
-    -->
-    <a-scene mindar-image="imageTargetSrc: assets/zona_cultura_azteca.mind; autoStart: true;" color-space="sRGB"
-        renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
-
-        <a-assets>
-            <a-asset-item id="modelo-mexica" src="assets/Modelos-3d/altar_cosmico_mexica.glb"></a-asset-item>
-        </a-assets>
-
-        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-        <a-light type="directional" color="#ffffff" intensity="1.5" position="1 2 1"></a-light>
-        <a-light type="ambient" color="#ffffff" intensity="0.6"></a-light>
-
-        <!-- TARGET 0 — Cultura Azteca / Mexica -->
-        <a-entity mindar-image-target="targetIndex: 0" mapa-cultura="culturaId: mexica">
-
-            <a-entity id="model-0" gltf-model="#modelo-mexica" scale="0.14928 0.14928 0.14928" position="0 0 0.1"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear">
-
-
-
-            </a-entity>
-
-            <!-- Etiqueta flotante — fuera del modelo para no heredar su escala -->
-            <a-plane id="label-bg-0" color="#000000" opacity="0.65" width="0.45" height="0.06" position="0 0.14 0.11">
-            </a-plane>
-            <a-text id="label-0" value="Altar Cósmico Mexica" align="center" color="#FFD700" width="0.4"
-                position="0 0.14 0.12">
-            </a-text>
-
-        </a-entity>
-
-    </a-scene>
-
-    <script>
-        // ─── Metadatos de los modelos ────────────────────────────────
-        const modelMeta = [
-            { nombre: 'Mexica (Azteca)', elId: 'model-0' },
-            // { nombre: 'Maya',    elId: 'model-1' },   // agregar al incluir más culturas
-        ];
-
-        function parseAttr(val) {
-            if (!val) return { x: 0, y: 0, z: 0.1 };
-            if (typeof val === 'object') return { x: val.x || 0, y: val.y || 0, z: val.z || 0.1 };
-            const p = String(val).trim().split(/\s+/).map(Number);
-            return { x: p[0] || 0, y: p[1] || 0, z: p[2] || 0.1 };
-        }
-
-        let models = [];
-        let current = 0;
-        let step = 0.05;
-
-        function r(n, d = 5) { return parseFloat(n.toFixed(d)); }
-        function getEl() { return document.getElementById(models[current].elId); }
-
-        function applyPosition() {
-            const m = models[current], el = getEl();
-            if (!el) return;
-            el.setAttribute('position', `${r(m.x)} ${r(m.y)} ${r(m.z)}`);
-            el.setAttribute('scale', `${r(m.s)} ${r(m.s)} ${r(m.s)}`);
-        }
-
-        function updateInfo() {
-            const m = models[current];
-            document.getElementById('pos-info').textContent =
-                `[${current + 1}/${models.length}] ${m.nombre}\n` +
-                `pos: ${r(m.x, 3)} · ${r(m.y, 3)} · ${r(m.z, 3)}\n` +
-                `scale: ${r(m.s, 5)}`;
-            const isLast = current === models.length - 1;
-            document.getElementById('btn-next').textContent = isLast ? '✅ Finalizar' : `→ ${models[current + 1].nombre}`;
-            document.getElementById('btn-export').style.display = isLast ? 'block' : 'none';
-        }
-
-        function showCurrent() {
-            models.forEach((m, i) => {
-                const el = document.getElementById(m.elId);
-                if (el) el.setAttribute('visible', i === current ? 'true' : 'false');
-            });
-            applyPosition();
-            updateInfo();
-        }
-
-        // Movimiento XY
-        document.getElementById('btn-up').addEventListener('click', () => { models[current].y = r(models[current].y + step); applyPosition(); updateInfo(); });
-        document.getElementById('btn-down').addEventListener('click', () => { models[current].y = r(models[current].y - step); applyPosition(); updateInfo(); });
-        document.getElementById('btn-left').addEventListener('click', () => { models[current].x = r(models[current].x - step); applyPosition(); updateInfo(); });
-        document.getElementById('btn-right').addEventListener('click', () => { models[current].x = r(models[current].x + step); applyPosition(); updateInfo(); });
-        document.getElementById('btn-reset').addEventListener('click', () => { models[current].x = 0; models[current].y = 0; applyPosition(); updateInfo(); });
-
-        // Profundidad Z
-        document.getElementById('btn-z-in').addEventListener('click', () => { models[current].z = r(models[current].z + step); applyPosition(); updateInfo(); });
-        document.getElementById('btn-z-out').addEventListener('click', () => { models[current].z = r(models[current].z - step); applyPosition(); updateInfo(); });
-
-        // Escala
-        document.getElementById('btn-s-up').addEventListener('click', () => { models[current].s = r(models[current].s * 1.2); applyPosition(); updateInfo(); });
-        document.getElementById('btn-s-down').addEventListener('click', () => { models[current].s = r(models[current].s / 1.2); applyPosition(); updateInfo(); });
-
-        // Paso
-        document.querySelectorAll('.step-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                step = parseFloat(btn.dataset.step);
-                document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            });
-        });
-
-        // Siguiente modelo
-        document.getElementById('btn-next').addEventListener('click', () => {
-            if (current < models.length - 1) { current++; showCurrent(); }
-        });
-
-        // Ver todos
-        let modoVerTodos = false;
-        const btnVer = document.getElementById('btn-ver-todas');
-        const controls = document.querySelectorAll('.ctrl-grid, .step-row, #btn-next, #pos-info');
-
-        btnVer.addEventListener('click', () => {
-            modoVerTodos = !modoVerTodos;
-            if (modoVerTodos) {
-                models.forEach(m => { const el = document.getElementById(m.elId); if (el) el.setAttribute('visible', 'true'); });
-                btnVer.textContent = '✏️ Posicionar';
-                btnVer.style.background = '#F44336';
-                controls.forEach(el => el.style.display = 'none');
-            } else {
-                showCurrent();
-                btnVer.textContent = '👁️ Ver todos';
-                btnVer.style.background = '#9C27B0';
-                controls.forEach(el => el.style.display = '');
-            }
-        });
-
-        // Exportar
-        document.getElementById('btn-export').addEventListener('click', () => {
-            const lines = models.map(m =>
-                `            <!-- ${m.nombre.toUpperCase()} -->\n` +
-                `            <a-entity id="${m.elId}" gltf-model="..."\n` +
-                `                scale="${r(m.s, 5)} ${r(m.s, 5)} ${r(m.s, 5)}"\n` +
-                `                position="${r(m.x, 3)} ${r(m.y, 3)} ${r(m.z, 3)}">`
-            ).join('\n\n');
-            document.getElementById('export-code').textContent = lines;
-            document.getElementById('export-modal').classList.add('open');
-        });
-
-        document.getElementById('copy-btn').addEventListener('click', () => {
-            navigator.clipboard.writeText(document.getElementById('export-code').textContent).then(() => {
-                document.getElementById('copy-btn').textContent = '✅ ¡Copiado!';
-                setTimeout(() => { document.getElementById('copy-btn').textContent = '📋 Copiar al portapapeles'; }, 2000);
-            });
-        });
-
-        document.getElementById('close-modal').addEventListener('click', () => {
-            document.getElementById('export-modal').classList.remove('open');
-        });
-
-        // Inicializar cuando A-Frame esté listo
-        document.querySelector('a-scene').addEventListener('loaded', () => {
-            models = modelMeta.map(m => {
-                const el = document.getElementById(m.elId);
-                const pos = parseAttr(el ? el.getAttribute('position') : null);
-                const sc = parseAttr(el ? el.getAttribute('scale') : null);
-                return { nombre: m.nombre, elId: m.elId, x: pos.x, y: pos.y, z: pos.z, s: sc.x || 0.05 };
-            });
-            setTimeout(showCurrent, 300);
-        });
-    </script>
 
 </body>
 

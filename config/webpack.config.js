@@ -46,6 +46,18 @@ const config = {
       scriptLoading: 'blocking',
       inject: false,
     }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'azteca.html'),
+      filename: 'azteca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'olmeca.html'),
+      filename: 'olmeca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
     new CopyWebpackPlugin({
       patterns: [
         {

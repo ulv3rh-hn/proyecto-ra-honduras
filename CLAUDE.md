@@ -20,10 +20,13 @@ Usa **MindAR.js** + **A-Frame** para mostrar modelos 3D sobre mapas impresos.
 src/
 ├── index.html          # Menú principal (landing page)
 ├── centroamerica.html  # Parte 1: mapa con banderas de Centroamérica
-├── culturas.html       # Parte 2: culturas mesoamericanas por mapa individual
+├── culturas.html       # Parte 2: selector de las 7 culturas (menú)
+├── azteca.html         # AR — Cultura Mexica/Azteca
+├── olmeca.html         # AR — Cultura Olmeca
 ├── assets/
 │   ├── mapa_mesoamerica.png / .mind   # Mapa general
-│   ├── zona_cultural_azteca.png / .mind
+│   ├── zona_cultura_azteca.mind
+│   ├── mapa_cultural_olmeca.mind
 │   ├── Modelos-3d/
 │   │   ├── flag/                      # Banderas de países (.glb)
 │   │   ├── altar_cosmico_mexica.glb
@@ -77,12 +80,19 @@ Pantalla de bienvenida con dos tarjetas de navegación.
 - **Animación**: ondeo suave (±20° en Y, `easeInOutSine`)
 - **Componente A-Frame**: `mapa-centroamerica`
 
-### `culturas.html` — Las 7 Culturas Mesoamericanas
-- Cada cultura tiene su propio mapa como marcador AR
-- **Componente A-Frame**: `mapa-cultura="culturaId: mexica"` (etc.)
-- Actualmente implementada: **Mexica/Azteca** (`zona_cultura_azteca.mind`)
-- Modelo: `altar_cosmico_mexica.glb` con etiqueta flotante dorada
-- Panel de info con datos históricos
+### `culturas.html` — Selector de culturas (menú)
+- Lista las 7 culturas con estado (Listo / Pronto)
+- Enlaza a cada página AR individual
+
+### `azteca.html` — Cultura Mexica (Azteca)
+- **Marcador**: `zona_cultura_azteca.mind`
+- **Modelo**: `altar_cosmico_mexica.glb` · escala `0.14928` · etiqueta dorada
+- **Componente A-Frame**: `mapa-cultura="culturaId: mexica"`
+
+### `olmeca.html` — Cultura Olmeca
+- **Marcador**: `mapa_cultural_olmeca.mind`
+- **Modelo**: `cabeza_olmeca_3d_scan.glb` · escala `0.08` · etiqueta naranja
+- **Componente A-Frame**: `mapa-cultura="culturaId: olmeca"`
 
 ---
 
@@ -91,8 +101,8 @@ Pantalla de bienvenida con dos tarjetas de navegación.
 | Cultura | Mapa .mind | Modelo .glb | Estado |
 |---|---|---|---|
 | Mexica (Azteca) | `zona_cultura_azteca.mind` | `altar_cosmico_mexica.glb` | ✅ Listo |
+| Olmeca | `mapa_cultural_olmeca.mind` | `cabeza_olmeca_3d_scan.glb` | ✅ Listo |
 | Maya | pendiente | `chichen_itza_pyramid_3d_reconstruction.glb` | 🔲 Pendiente |
-| Olmeca | pendiente | `cabeza_olmeca_3d_scan.glb` | 🔲 Pendiente |
 | Teotihuacana | pendiente | `mascara_teotihuacana.glb` | 🔲 Pendiente |
 | Zapoteca | pendiente | `zapotec_funerary_urn_600-900_ce.glb` | 🔲 Pendiente |
 | Tolteca | pendiente | `atlante_de_tula.glb` | 🔲 Pendiente |
