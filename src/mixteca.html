@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>📜 Cultura Mixteca — AR</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="external/aframe.min.js"></script>
+    <script src="external/mindar-image-aframe.prod.js"></script>
+    <style>
+        #pos-tool { position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto; }
+        #pos-info { background:rgba(0,0,0,0.85);color:#0ff;padding:8px 16px;border-radius:10px;font-family:monospace;font-size:12px;text-align:center;white-space:pre;line-height:1.5; }
+        .ctrl-btn { background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.4);color:white;border-radius:8px;width:44px;height:44px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center; }
+        .ctrl-btn:active { background:rgba(255,255,255,0.35); }
+        .ctrl-grid { display:grid;grid-template-columns:repeat(3,44px);gap:5px; }
+        .step-row { display:flex;gap:6px;align-items:center; }
+        .step-btn { background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);color:white;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer; }
+        .step-btn.active { background:rgba(255,255,0,0.3);border-color:yellow; }
+        #btn-export { background:#2E7D32;color:white;border:none;padding:10px 24px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;width:200px; }
+        #export-modal { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;align-items:center;justify-content:center; }
+        #export-modal.open { display:flex; }
+        #export-box { background:#1e1e1e;color:#ccc;padding:20px;border-radius:14px;max-width:90vw;max-height:80vh;overflow-y:auto;font-family:monospace;font-size:11px; }
+        #export-box pre { white-space:pre-wrap;word-break:break-all; }
+        #copy-btn,#close-modal { margin-top:12px;padding:8px 20px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:bold; }
+        #copy-btn { background:#1565C0;color:white;margin-right:8px; }
+        #close-modal { background:#555;color:white; }
+    </style>
+</head>
+<body>
+    <div id="ar-hud" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:16px;box-sizing:border-box;">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <a href="culturas.html" style="pointer-events:auto;background:rgba(0,0,0,0.6);color:white;border:none;border-radius:10px;padding:8px 14px;font-size:14px;text-decoration:none;backdrop-filter:blur(5px);">← Culturas</a>
+            <div style="background:rgba(0,0,0,0.6);color:white;padding:8px 14px;border-radius:10px;font-family:sans-serif;font-size:13px;font-weight:bold;backdrop-filter:blur(5px);">📜 Cultura Mixteca</div>
+        </div>
+        <div id="scanning-instruction" style="background:rgba(0,0,0,0.7);color:white;padding:10px 16px;border-radius:12px;text-align:center;font-family:sans-serif;backdrop-filter:blur(5px);align-self:center;">
+            <p style="margin:0;font-size:13px;">🔍 Apunta al mapa de la cultura Mixteca</p>
+        </div>
+        <div id="panel-detalle" style="display:none;background:rgba(255,255,255,0.95);color:#222;padding:12px 16px;border-radius:14px;font-family:sans-serif;pointer-events:auto;box-shadow:0 4px 20px rgba(0,0,0,0.2);align-self:flex-start;">
+            <h2 id="det-nombre" style="margin:0 0 2px 0;color:#880E4F;font-size:1rem;white-space:nowrap;"></h2>
+            <p id="det-atraccion" style="margin:0 0 8px 0;font-size:11px;color:#666;"></p>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:11px;line-height:1.5;">
+                <span style="color:#888;">📍</span> <span id="det-cabecera"></span>
+                <span style="color:#888;">📅</span> <span id="det-poblacion"></span>
+                <span style="color:#888;">💡</span> <span id="det-dato"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="pos-tool" style="display:flex;">
+        <div id="pos-info">cargando…</div>
+        <div class="ctrl-grid">
+            <div></div><button class="ctrl-btn" id="btn-up">↑</button><div></div>
+            <button class="ctrl-btn" id="btn-left">←</button><button class="ctrl-btn" id="btn-reset">⊙</button><button class="ctrl-btn" id="btn-right">→</button>
+            <div></div><button class="ctrl-btn" id="btn-down">↓</button><div></div>
+        </div>
+        <div class="step-row"><button class="ctrl-btn" id="btn-z-in" style="width:36px;height:36px;font-size:16px;">⬆︎</button><span style="color:white;font-size:12px;font-family:monospace;">Z (prof)</span><button class="ctrl-btn" id="btn-z-out" style="width:36px;height:36px;font-size:16px;">⬇︎</button></div>
+        <div class="step-row"><button class="ctrl-btn" id="btn-s-down" style="width:36px;height:36px;font-size:18px;">−</button><span style="color:white;font-size:12px;font-family:monospace;">Escala</span><button class="ctrl-btn" id="btn-s-up" style="width:36px;height:36px;font-size:18px;">+</button></div>
+        <div class="step-row"><span style="color:white;font-size:12px;">Paso:</span><button class="step-btn active" data-step="0.05">0.05</button><button class="step-btn" data-step="0.02">0.02</button><button class="step-btn" data-step="0.01">0.01</button><button class="step-btn" data-step="0.005">0.005</button></div>
+        <button id="btn-export">📋 Copiar posición</button>
+    </div>
+    <div id="export-modal"><div id="export-box"><pre id="export-code"></pre><button id="copy-btn">📋 Copiar al portapapeles</button><button id="close-modal">✕ Cerrar</button></div></div>
+
+    <script src="bundle.js"></script>
+    <script>
+        AFRAME.registerComponent('touch-rotate', {
+            init: function () {
+                this.startX=0;this.startY=0;this.rotX=0;this.rotY=0;this.baseScale=0.08;this.currentScale=0.08;this.lastPinchDist=null;
+                const getScale=()=>{const s=this.el.getAttribute('scale');return s?s.x:this.baseScale;};
+                const onTouchStart=(e)=>{if(e.touches.length===1){this.startX=e.touches[0].clientX;this.startY=e.touches[0].clientY;this.lastPinchDist=null;}else if(e.touches.length===2){const dx=e.touches[0].clientX-e.touches[1].clientX;const dy=e.touches[0].clientY-e.touches[1].clientY;this.lastPinchDist=Math.hypot(dx,dy);this.currentScale=getScale();}};
+                const onTouchMove=(e)=>{if(e.touches.length===1&&this.lastPinchDist===null){const dx=e.touches[0].clientX-this.startX;const dy=e.touches[0].clientY-this.startY;this.startX=e.touches[0].clientX;this.startY=e.touches[0].clientY;this.rotY+=dx*0.4;this.rotX+=dy*0.4;this.rotX=Math.max(-80,Math.min(80,this.rotX));this.el.setAttribute('rotation',`${this.rotX} ${this.rotY} 0`);}else if(e.touches.length===2&&this.lastPinchDist!==null){const dx=e.touches[0].clientX-e.touches[1].clientX;const dy=e.touches[0].clientY-e.touches[1].clientY;const dist=Math.hypot(dx,dy);const factor=dist/this.lastPinchDist;this.lastPinchDist=dist;this.currentScale=Math.max(0.02,Math.min(0.5,this.currentScale*factor));this.el.setAttribute('scale',`${this.currentScale} ${this.currentScale} ${this.currentScale}`);}};
+                const onTouchEnd=(e)=>{if(e.touches.length<2)this.lastPinchDist=null;};
+                document.addEventListener('touchstart',onTouchStart,{passive:true});document.addEventListener('touchmove',onTouchMove,{passive:true});document.addEventListener('touchend',onTouchEnd,{passive:true});
+                this.remove=function(){document.removeEventListener('touchstart',onTouchStart);document.removeEventListener('touchmove',onTouchMove);document.removeEventListener('touchend',onTouchEnd);};
+            }
+        });
+    </script>
+
+    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_mixteca.mind; autoStart: true;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+        <a-assets><a-asset-item id="modelo-mixteca" src="assets/Modelos-3d/yaxchilan_lintel_25.glb"></a-asset-item></a-assets>
+        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+        <a-light type="directional" color="#ffffff" intensity="1.5" position="1 2 1"></a-light>
+        <a-light type="ambient" color="#ffffff" intensity="0.6"></a-light>
+        <a-entity mindar-image-target="targetIndex: 0" mapa-cultura="culturaId: mixteca">
+            <a-entity id="model-mixteca" gltf-model="#modelo-mixteca" scale="0.08 0.08 0.08" position="0 0 0.1" touch-rotate></a-entity>
+            <a-plane color="#000000" opacity="0.65" width="0.45" height="0.06" position="0 0.18 0.11"></a-plane>
+            <a-text value="Dintel de Yaxchilán" align="center" color="#F48FB1" width="0.40" position="0 0.18 0.12"></a-text>
+        </a-entity>
+    </a-scene>
+
+    <script>
+        let pos={x:0,y:0,z:0.1,s:0.08};let step=0.05;
+        function r(n,d=5){return parseFloat(n.toFixed(d));}
+        function updateInfo(){document.getElementById('pos-info').textContent=`Dintel de Yaxchilán\npos: ${r(pos.x,3)} · ${r(pos.y,3)} · ${r(pos.z,3)}\nscale: ${r(pos.s,5)}`;}
+        function applyPosition(){const el=document.getElementById('model-mixteca');if(!el)return;el.setAttribute('position',`${r(pos.x)} ${r(pos.y)} ${r(pos.z)}`);el.setAttribute('scale',`${r(pos.s)} ${r(pos.s)} ${r(pos.s)}`);updateInfo();}
+        function initFromHTML(){const el=document.getElementById('model-mixteca');if(!el)return;const p=el.getAttribute('position');const s=el.getAttribute('scale');if(p){pos.x=p.x||0;pos.y=p.y||0;pos.z=p.z||0.1;}if(s){pos.s=s.x||0.08;}updateInfo();}
+        document.getElementById('btn-up').addEventListener('click',()=>{pos.y=r(pos.y+step);applyPosition();});
+        document.getElementById('btn-down').addEventListener('click',()=>{pos.y=r(pos.y-step);applyPosition();});
+        document.getElementById('btn-left').addEventListener('click',()=>{pos.x=r(pos.x-step);applyPosition();});
+        document.getElementById('btn-right').addEventListener('click',()=>{pos.x=r(pos.x+step);applyPosition();});
+        document.getElementById('btn-reset').addEventListener('click',()=>{pos.x=0;pos.y=0;applyPosition();});
+        document.getElementById('btn-z-in').addEventListener('click',()=>{pos.z=r(pos.z+step);applyPosition();});
+        document.getElementById('btn-z-out').addEventListener('click',()=>{pos.z=r(pos.z-step);applyPosition();});
+        document.getElementById('btn-s-up').addEventListener('click',()=>{pos.s=r(pos.s*1.2);applyPosition();});
+        document.getElementById('btn-s-down').addEventListener('click',()=>{pos.s=r(pos.s/1.2);applyPosition();});
+        document.querySelectorAll('.step-btn').forEach(btn=>{btn.addEventListener('click',()=>{step=parseFloat(btn.dataset.step);document.querySelectorAll('.step-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');});});
+        document.getElementById('btn-export').addEventListener('click',()=>{document.getElementById('export-code').textContent=`<a-entity id="model-mixteca" gltf-model="#modelo-mixteca"\n    scale="${r(pos.s,5)} ${r(pos.s,5)} ${r(pos.s,5)}"\n    position="${r(pos.x,3)} ${r(pos.y,3)} ${r(pos.z,3)}"`;document.getElementById('export-modal').classList.add('open');});
+        document.getElementById('copy-btn').addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById('export-code').textContent).then(()=>{document.getElementById('copy-btn').textContent='✅ ¡Copiado!';setTimeout(()=>{document.getElementById('copy-btn').textContent='📋 Copiar al portapapeles';},2000);});});
+        document.getElementById('close-modal').addEventListener('click',()=>{document.getElementById('export-modal').classList.remove('open');});
+        document.querySelector('a-scene').addEventListener('loaded',initFromHTML);
+    </script>
+</body>
+</html>

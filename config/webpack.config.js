@@ -52,6 +52,36 @@ const config = {
       scriptLoading: 'blocking',
       inject: false,
     }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'maya.html'),
+      filename: 'maya.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'teotihuacana.html'),
+      filename: 'teotihuacana.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'zapoteca.html'),
+      filename: 'zapoteca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'tolteca.html'),
+      filename: 'tolteca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'mixteca.html'),
+      filename: 'mixteca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
     new CopyWebpackPlugin({
       patterns: [
         {

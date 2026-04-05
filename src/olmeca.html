@@ -155,13 +155,12 @@
         <!-- Panel de info -->
         <div id="panel-detalle"
             style="display:none;background:rgba(255,255,255,0.95);color:#222;padding:12px 16px;border-radius:14px;font-family:sans-serif;pointer-events:auto;box-shadow:0 4px 20px rgba(0,0,0,0.2);align-self:flex-start;">
-            <h2 style="margin:0 0 2px 0;color:#5D4037;font-size:1rem;white-space:nowrap;">🗿 Olmeca</h2>
-            <p style="margin:0 0 8px 0;font-size:11px;color:#666;">Cultura Madre de Mesoamérica</p>
+            <h2 id="det-nombre" style="margin:0 0 2px 0;color:#5D4037;font-size:1rem;white-space:nowrap;"></h2>
+            <p id="det-atraccion" style="margin:0 0 8px 0;font-size:11px;color:#666;"></p>
             <div style="display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:11px;line-height:1.5;">
-                <span style="color:#888;">📍</span> <span>Veracruz y Tabasco, México</span>
-                <span style="color:#888;">📅</span> <span>1500 a.C. – 400 a.C.</span>
-                <span style="color:#888;">⭐</span> <span>Cabezas colosales, escritura temprana, juego de pelota</span>
-                <span style="color:#888;">💡</span> <span>Considerada la "cultura madre" de toda Mesoamérica</span>
+                <span style="color:#888;">📍</span> <span id="det-cabecera"></span>
+                <span style="color:#888;">📅</span> <span id="det-poblacion"></span>
+                <span style="color:#888;">💡</span> <span id="det-dato"></span>
             </div>
         </div>
 
@@ -216,8 +215,74 @@
     </div>
 
     <script src="bundle.js"></script>
+    <script>
+        AFRAME.registerComponent('touch-rotate', {
+            init: function () {
+                this.startX = 0;
+                this.startY = 0;
+                this.rotX = 0;
+                this.rotY = 0;
+                this.baseScale = 0.08;
+                this.currentScale = 0.08;
+                this.lastPinchDist = null;
 
-    <a-scene mindar-image="imageTargetSrc: assets/mapa_cultural_olmeca.mind; autoStart: true;" color-space="sRGB"
+                const getScale = () => {
+                    const s = this.el.getAttribute('scale');
+                    return s ? s.x : this.baseScale;
+                };
+
+                const onTouchStart = (e) => {
+                    if (e.touches.length === 1) {
+                        this.startX = e.touches[0].clientX;
+                        this.startY = e.touches[0].clientY;
+                        this.lastPinchDist = null;
+                    } else if (e.touches.length === 2) {
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        this.lastPinchDist = Math.hypot(dx, dy);
+                        this.currentScale = getScale();
+                    }
+                };
+
+                const onTouchMove = (e) => {
+                    if (e.touches.length === 1 && this.lastPinchDist === null) {
+                        const dx = e.touches[0].clientX - this.startX;
+                        const dy = e.touches[0].clientY - this.startY;
+                        this.startX = e.touches[0].clientX;
+                        this.startY = e.touches[0].clientY;
+                        this.rotY += dx * 0.4;
+                        this.rotX += dy * 0.4;
+                        this.rotX = Math.max(-80, Math.min(80, this.rotX));
+                        this.el.setAttribute('rotation', `${this.rotX} ${this.rotY} 0`);
+                    } else if (e.touches.length === 2 && this.lastPinchDist !== null) {
+                        const dx = e.touches[0].clientX - e.touches[1].clientX;
+                        const dy = e.touches[0].clientY - e.touches[1].clientY;
+                        const dist = Math.hypot(dx, dy);
+                        const factor = dist / this.lastPinchDist;
+                        this.lastPinchDist = dist;
+                        this.currentScale = Math.max(0.02, Math.min(0.4, this.currentScale * factor));
+                        this.el.setAttribute('scale', `${this.currentScale} ${this.currentScale} ${this.currentScale}`);
+                    }
+                };
+
+                const onTouchEnd = (e) => {
+                    if (e.touches.length < 2) this.lastPinchDist = null;
+                };
+
+                document.addEventListener('touchstart', onTouchStart, { passive: true });
+                document.addEventListener('touchmove', onTouchMove, { passive: true });
+                document.addEventListener('touchend', onTouchEnd, { passive: true });
+
+                this.remove = function () {
+                    document.removeEventListener('touchstart', onTouchStart);
+                    document.removeEventListener('touchmove', onTouchMove);
+                    document.removeEventListener('touchend', onTouchEnd);
+                };
+            }
+        });
+    </script>
+
+    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_olmeca.mind; autoStart: true;" color-space="sRGB"
         renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
 
         <a-assets>
@@ -231,7 +296,7 @@
         <!-- TARGET 0 — Cultura Olmeca -->
         <a-entity mindar-image-target="targetIndex: 0" mapa-cultura="culturaId: olmeca">
 
-            <a-entity id="model-olmeca" gltf-model="#modelo-olmeca" scale="0.08 0.08 0.08" position="0 0 0.1">
+            <a-entity id="model-olmeca" gltf-model="#modelo-olmeca" scale="0.08 0.08 0.08" position="0 0 0.1" touch-rotate>
             </a-entity>
 
             <!-- Etiqueta flotante -->
@@ -266,15 +331,29 @@
 
         function r(n, d = 5) { return parseFloat(n.toFixed(d)); }
 
+        function updateInfo() {
+            document.getElementById('pos-info').textContent =
+                `Cabeza Colosal Olmeca\n` +
+                `pos: ${r(pos.x, 3)} · ${r(pos.y, 3)} · ${r(pos.z, 3)}\n` +
+                `scale: ${r(pos.s, 5)}`;
+        }
+
         function applyPosition() {
             const el = document.getElementById('model-olmeca');
             if (!el) return;
             el.setAttribute('position', `${r(pos.x)} ${r(pos.y)} ${r(pos.z)}`);
             el.setAttribute('scale', `${r(pos.s)} ${r(pos.s)} ${r(pos.s)}`);
-            document.getElementById('pos-info').textContent =
-                `Cabeza Colosal Olmeca\n` +
-                `pos: ${r(pos.x, 3)} · ${r(pos.y, 3)} · ${r(pos.z, 3)}\n` +
-                `scale: ${r(pos.s, 5)}`;
+            updateInfo();
+        }
+
+        function initFromHTML() {
+            const el = document.getElementById('model-olmeca');
+            if (!el) return;
+            const p = el.getAttribute('position');
+            const s = el.getAttribute('scale');
+            if (p) { pos.x = p.x || 0; pos.y = p.y || 0; pos.z = p.z || 0.1; }
+            if (s) { pos.s = s.x || 0.08; }
+            updateInfo();
         }
 
         document.getElementById('btn-up').addEventListener('click', () => { pos.y = r(pos.y + step); applyPosition(); });
@@ -315,7 +394,7 @@
             document.getElementById('export-modal').classList.remove('open');
         });
 
-        document.querySelector('a-scene').addEventListener('loaded', applyPosition);
+        document.querySelector('a-scene').addEventListener('loaded', initFromHTML);
     </script>
 
 </body>
