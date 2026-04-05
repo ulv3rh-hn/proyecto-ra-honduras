@@ -216,6 +216,44 @@
     </div>
 
     <script src="bundle.js"></script>
+    <script>
+        AFRAME.registerComponent('touch-rotate', {
+            init: function () {
+                this.startX = 0;
+                this.startY = 0;
+                this.rotX = 0;
+                this.rotY = 0;
+
+                const onTouchStart = (e) => {
+                    if (e.touches.length === 1) {
+                        this.startX = e.touches[0].clientX;
+                        this.startY = e.touches[0].clientY;
+                    }
+                };
+
+                const onTouchMove = (e) => {
+                    if (e.touches.length === 1) {
+                        const dx = e.touches[0].clientX - this.startX;
+                        const dy = e.touches[0].clientY - this.startY;
+                        this.startX = e.touches[0].clientX;
+                        this.startY = e.touches[0].clientY;
+                        this.rotY += dx * 0.4;
+                        this.rotX += dy * 0.4;
+                        this.rotX = Math.max(-80, Math.min(80, this.rotX));
+                        this.el.setAttribute('rotation', `${this.rotX} ${this.rotY} 0`);
+                    }
+                };
+
+                document.addEventListener('touchstart', onTouchStart, { passive: true });
+                document.addEventListener('touchmove', onTouchMove, { passive: true });
+
+                this.remove = function () {
+                    document.removeEventListener('touchstart', onTouchStart);
+                    document.removeEventListener('touchmove', onTouchMove);
+                };
+            }
+        });
+    </script>
 
     <a-scene mindar-image="imageTargetSrc: assets/zona_cultura_azteca.mind; autoStart: true;" color-space="sRGB"
         renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
@@ -231,8 +269,7 @@
         <!-- TARGET 0 — Cultura Mexica / Azteca -->
         <a-entity mindar-image-target="targetIndex: 0" mapa-cultura="culturaId: mexica">
 
-            <a-entity id="model-mexica" gltf-model="#modelo-mexica" scale="0.14928 0.14928 0.14928" position="0 0 0.1"
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear">
+            <a-entity id="model-mexica" gltf-model="#modelo-mexica" scale="0.14928 0.14928 0.14928" position="0 0 0.1" touch-rotate>
             </a-entity>
 
             <!-- Etiqueta flotante -->

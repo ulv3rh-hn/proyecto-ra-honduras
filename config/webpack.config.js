@@ -35,12 +35,6 @@ const config = {
       inject: false,
     }),
     new HtmlWebpackPlugin({
-      template: path.join(srcPath, 'centroamerica.html'),
-      filename: 'centroamerica.html',
-      scriptLoading: 'blocking',
-      inject: false,
-    }),
-    new HtmlWebpackPlugin({
       template: path.join(srcPath, 'culturas.html'),
       filename: 'culturas.html',
       scriptLoading: 'blocking',

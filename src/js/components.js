@@ -1,6 +1,5 @@
 // js/components.js
 import { obtenerCultura } from './culturas.js';
-import { obtenerPais }    from './paises.js';
 
 // ─────────────────────────────────────────────────────────────────
 // Helpers HUD
@@ -67,25 +66,6 @@ AFRAME.registerComponent('mapa-cultura', {
 });
 
 // ─────────────────────────────────────────────────────────────────
-// MAPA CENTROAMÉRICA — mapa con banderas (Part 1)
-// Muestra banderas de todos los países + panel general
-// ─────────────────────────────────────────────────────────────────
-AFRAME.registerComponent('mapa-centroamerica', {
-  init: function () {
-    this.el.addEventListener('targetFound', () => {
-      mostrarPanel(
-        '🌎 Centroamérica',
-        '✨ Países y sus culturas mesoamericanas',
-        'México · Guatemala · Honduras',
-        'El Salvador · Nicaragua · Costa Rica',
-        'Herencia maya y mesoamericana'
-      );
-    });
-    this.el.addEventListener('targetLost', ocultarPanel);
-  }
-});
-
-// ─────────────────────────────────────────────────────────────────
 // VISTA DETALLE CULTURA — para scans individuales (opcional)
 // ─────────────────────────────────────────────────────────────────
 AFRAME.registerComponent('vista-cultura', {
@@ -107,24 +87,3 @@ AFRAME.registerComponent('vista-cultura', {
   }
 });
 
-// ─────────────────────────────────────────────────────────────────
-// VISTA DETALLE PAÍS — para scans individuales (opcional)
-// ─────────────────────────────────────────────────────────────────
-AFRAME.registerComponent('vista-pais', {
-  schema: { paisId: { type: 'string' } },
-  init: function () {
-    const p = obtenerPais(this.data.paisId);
-    this.el.addEventListener('targetFound', () => {
-      if (p) {
-        mostrarPanel(
-          p.nombre,
-          `✨ ${p.culturaAsociada}`,
-          p.capital,
-          '—',
-          p.datoInteres
-        );
-      }
-    });
-    this.el.addEventListener('targetLost', ocultarPanel);
-  }
-});
