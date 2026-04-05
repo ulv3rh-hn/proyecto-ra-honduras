@@ -28,40 +28,6 @@
       "parentId": "88453035-dc0f-486d-868a-8ff7c2fda864",
       "order": 0.4038940050501252
     },
-    "729478ae-d067-4e0c-a753-66c2e9efb625": {
-      "components": {},
-      "geometry": {
-        "depth": 1,
-        "height": 1,
-        "type": "box",
-        "width": 1
-      },
-      "id": "729478ae-d067-4e0c-a753-66c2e9efb625",
-      "material": {
-        "color": "#5577ff",
-        "type": "basic",
-        "textureFiltering": "sharp"
-      },
-      "name": "Box",
-      "position": [
-        0,
-        0.5,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0,
-        1
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "parentId": "88453035-dc0f-486d-868a-8ff7c2fda864",
-      "order": 1.4038940050501252
-    },
     "a608ddd9-9379-464d-966f-5d8d8674c83c": {
       "camera": {
         "type": "perspective",
@@ -123,6 +89,72 @@
       ],
       "parentId": "88453035-dc0f-486d-868a-8ff7c2fda864",
       "order": 0.6644431107322474
+    },
+    "5c1447e7-73bf-4aab-ba65-04bace4c434f": {
+      "id": "5c1447e7-73bf-4aab-ba65-04bace4c434f",
+      "position": [
+        -3.0112068582217018,
+        0,
+        -7.384269342627192
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "geometry": null,
+      "material": null,
+      "parentId": "88453035-dc0f-486d-868a-8ff7c2fda864",
+      "components": {},
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/Modelos-3d/chichen_itza_pyramid_3d_reconstruction.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "name": "chichen_itza_pyramid_3d_reconstruction.glb",
+      "order": 2.44699494141505
+    },
+    "321b73ac-b7d3-4841-acac-9c22b2acf4b6": {
+      "id": "321b73ac-b7d3-4841-acac-9c22b2acf4b6",
+      "position": [
+        3.208664927588759,
+        -1.712695400963624,
+        -8.497059719681362
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "geometry": null,
+      "material": null,
+      "parentId": "88453035-dc0f-486d-868a-8ff7c2fda864",
+      "components": {},
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/Modelos-3d/altar_cosmico_mexica.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "name": "altar_cosmico_mexica.glb",
+      "order": 4.37651574266373
     }
   },
   "spaces": {
