@@ -175,3 +175,132 @@ svg path.activo {
     max-width: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════
+   PANEL AR — bottom sheet animado para páginas de cultura
+   ═══════════════════════════════════════════════════ */
+
+/* Panel principal — oculto por defecto, desliza desde abajo */
+#panel-detalle {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(15, 15, 20, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 20px 32px;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+#panel-detalle.visible {
+  transform: translateY(0);
+}
+
+/* Línea decorativa superior del panel */
+#panel-detalle::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  margin: 0 auto 16px;
+}
+
+/* Sección del artefacto */
+.panel-artefacto {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.panel-artefacto-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.panel-artefacto-info h2 {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.panel-artefacto-info p {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+/* Sección de historia */
+.panel-historia h3 {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.panel-historia-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.panel-historia-grid .label {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.75rem;
+  padding-top: 1px;
+}
+
+.panel-historia-grid .value {
+  color: rgba(255,255,255,0.85);
+}
+
+.panel-dato-interes {
+  margin-top: 12px;
+  background: rgba(255,255,255,0.07);
+  border-left: 3px solid;
+  border-radius: 0 8px 8px 0;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.45;
+}
+
+/* Hint de gestos */
+#gesture-hint {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  z-index: 15;
+  background: rgba(0,0,0,0.6);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.72rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: transform 0.4s ease 0.5s, opacity 0.4s ease 0.5s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#gesture-hint.visible {
+  transform: translateX(-50%) translateY(-16px);
+  opacity: 1;
+}
