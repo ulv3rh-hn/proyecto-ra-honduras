@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.claude/
+.vscode/
 *.baks
 .DS_Store
 Thumbs.db
