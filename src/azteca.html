@@ -64,7 +64,7 @@
 
     <script src="bundle.js"></script>
 
-    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_azteca.mind; autoStart: true;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_azteca.mind; autoStart: true; filterMinCF: 0.001; filterBeta: 0.05;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
         <a-assets>
             <a-asset-item id="modelo-mexica" src="assets/Modelos-3d/altar_cosmico_mexica.glb"></a-asset-item>
         </a-assets>
@@ -76,7 +76,6 @@
             <a-entity id="model-mexica" gltf-model="#modelo-mexica" scale="0.30955 0.30955 0.30955" position="0 0.1 0.1"
                 touch-rotate="baseScale: 0.30955; maxScale: 1.2; minScale: 0.05">
             </a-entity>
-            <a-text value="Altar Cósmico Mexica" align="center" color="#FFFFFF" opacity="1" width="0.8" position="0 0.30 0.12"></a-text>
         </a-entity>
     </a-scene>
 

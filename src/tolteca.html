@@ -64,7 +64,7 @@
 
     <script src="bundle.js"></script>
 
-    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_tolteca.mind; autoStart: true;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_tolteca.mind; autoStart: true; filterMinCF: 0.001; filterBeta: 0.05;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
         <a-assets>
             <a-asset-item id="modelo-tolteca" src="assets/Modelos-3d/atlante_de_tula.glb"></a-asset-item>
         </a-assets>
@@ -76,7 +76,6 @@
             <a-entity id="model-tolteca" gltf-model="#modelo-tolteca" scale="0.08 0.08 0.08" position="0 0 -0.5"
                 touch-rotate="baseScale: 0.08; maxScale: 0.4; minScale: 0.02">
             </a-entity>
-            <a-text value="Atlante de Tula" align="center" color="#FFFFFF" opacity="1" width="0.8" position="0 0.30 0.12"></a-text>
         </a-entity>
     </a-scene>
 

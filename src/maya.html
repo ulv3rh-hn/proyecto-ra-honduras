@@ -64,7 +64,7 @@
 
     <script src="bundle.js"></script>
 
-    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_maya.mind; autoStart: true;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_maya.mind; autoStart: true; filterMinCF: 0.001; filterBeta: 0.05;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
         <a-assets>
             <a-asset-item id="modelo-maya" src="assets/Modelos-3d/estela_maya.glb"></a-asset-item>
         </a-assets>
@@ -76,7 +76,6 @@
             <a-entity id="model-maya" gltf-model="#modelo-maya" scale="0.0052 0.0052 0.0052" position="0.05 -0.1 0.5"
                 touch-rotate="baseScale: 0.0052; maxScale: 0.05; minScale: 0.001">
             </a-entity>
-            <a-text value="Estela Maya" align="center" color="#FFFFFF" opacity="1" width="0.8" position="0 0.30 0.12"></a-text>
         </a-entity>
     </a-scene>
 
