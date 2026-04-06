@@ -1,0 +1,23 @@
+{
+  "imagePath": "targets/cultura-tolteca_luminance.png",
+  "metadata": null,
+  "name": "cultura-tolteca",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 73,
+    "width": 1728,
+    "height": 2304,
+    "isRotated": true,
+    "originalWidth": 1728,
+    "originalHeight": 2450
+  },
+  "resources": {
+    "originalImage": "cultura-tolteca_original.png",
+    "croppedImage": "cultura-tolteca_cropped.png",
+    "thumbnailImage": "cultura-tolteca_thumbnail.png",
+    "luminanceImage": "cultura-tolteca_luminance.png"
+  },
+  "created": 1775441917465,
+  "updated": 1775441917465
+}

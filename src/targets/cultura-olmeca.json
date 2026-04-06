@@ -1,0 +1,23 @@
+{
+  "imagePath": "targets/cultura-olmeca_luminance.png",
+  "metadata": null,
+  "name": "cultura-olmeca",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 73,
+    "width": 1728,
+    "height": 2304,
+    "isRotated": true,
+    "originalWidth": 1728,
+    "originalHeight": 2450
+  },
+  "resources": {
+    "originalImage": "cultura-olmeca_original.png",
+    "croppedImage": "cultura-olmeca_cropped.png",
+    "thumbnailImage": "cultura-olmeca_thumbnail.png",
+    "luminanceImage": "cultura-olmeca_luminance.png"
+  },
+  "created": 1775441846416,
+  "updated": 1775441846416
+}

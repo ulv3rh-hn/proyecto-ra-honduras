@@ -1,0 +1,23 @@
+{
+  "imagePath": "targets/cultura-mixteca_luminance.png",
+  "metadata": null,
+  "name": "cultura-mixteca",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 73,
+    "width": 1728,
+    "height": 2304,
+    "isRotated": true,
+    "originalWidth": 1728,
+    "originalHeight": 2450
+  },
+  "resources": {
+    "originalImage": "cultura-mixteca_original.png",
+    "croppedImage": "cultura-mixteca_cropped.png",
+    "thumbnailImage": "cultura-mixteca_thumbnail.png",
+    "luminanceImage": "cultura-mixteca_luminance.png"
+  },
+  "created": 1775441929177,
+  "updated": 1775441929177
+}

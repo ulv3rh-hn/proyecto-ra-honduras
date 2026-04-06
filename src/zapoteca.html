@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>⚱️ Cultura Zapoteca — AR</title>
     <link rel="stylesheet" href="css/estilos.css">
-    <script src="external/aframe.min.js"></script>
-    <script src="external/mindar-image-aframe.prod.js"></script>
+    <script crossorigin="anonymous" src="external/8frame-1.5.0.min.js"></script>
+    <script crossorigin="anonymous" src="external/xrextras/xrextras.js"></script>
+    <script crossorigin="anonymous" src="external/xr/xr.js" async="true" data-preload-chunks="slam"></script>
     <style>
         #pos-tool { position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:30;display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:auto; }
         #pos-info { background:rgba(0,0,0,0.85);color:#0ff;padding:8px 16px;border-radius:10px;font-family:monospace;font-size:12px;text-align:center;white-space:pre;line-height:1.5; }
@@ -62,9 +63,15 @@
     </div>
     <div id="export-modal"><div id="export-box"><pre id="export-code"></pre><button id="copy-btn">📋 Copiar</button><button id="close-modal">✕ Cerrar</button></div></div>
 
+    <script>
+        const _targetPromise = fetch('targets/cultura-zapoteca.json').then(r => r.json());
+        const _onxrloaded = () => { _targetPromise.then(data => XR8.XrController.configure({ imageTargetData: [data] })); };
+        window.XR8 ? _onxrloaded() : window.addEventListener('xrloaded', _onxrloaded);
+    </script>
+
     <script src="bundle.js"></script>
 
-    <a-scene mindar-image="imageTargetSrc: assets/mind/cultura_zapoteca.mind; autoStart: true; filterMinCF: 0.001; filterBeta: 0.05;" color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-scene xrweb="disableWorldTracking: true" xrextras-gesture-detector xrextras-loading xrextras-runtime-error color-space="sRGB" renderer="colorManagement: true;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
         <a-assets>
             <a-asset-item id="modelo-zapoteca" src="assets/Modelos-3d/zapotec_funerary_urn_600-900_ce.glb"></a-asset-item>
         </a-assets>
@@ -72,11 +79,11 @@
         <a-light type="directional" color="#ffffff" intensity="1.5" position="1 2 1"></a-light>
         <a-light type="ambient" color="#ffffff" intensity="0.6"></a-light>
 
-        <a-entity mindar-image-target="targetIndex: 0" mapa-cultura="culturaId: zapoteca">
+        <xrextras-named-image-target name="cultura-zapoteca" mapa-cultura="culturaId: zapoteca">
             <a-entity id="model-zapoteca" gltf-model="#modelo-zapoteca" scale="2.55588 2.55588 2.55588" position="0 0 0.1"
                 touch-rotate="baseScale: 2.55588; maxScale: 10.0; minScale: 0.5">
             </a-entity>
-        </a-entity>
+        </xrextras-named-image-target>
     </a-scene>
 
     <script>

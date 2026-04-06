@@ -93,7 +93,8 @@ AFRAME.registerComponent('mapa-cultura', {
     const scanMsg  = document.getElementById('scanning-instruction');
     const hint     = document.getElementById('gesture-hint');
 
-    this.el.addEventListener('targetFound', () => {
+    // 8th Wall / xrextras events (xrextrasfound / xrextraslost)
+    this.el.addEventListener('xrextrasfound', () => {
       const elArtefacto = document.getElementById('det-artefacto');
       const elMeta      = document.getElementById('det-meta');
       const elDato      = document.getElementById('det-dato');
@@ -107,7 +108,7 @@ AFRAME.registerComponent('mapa-cultura', {
       if (hint)    hint.style.display = 'block';
     });
 
-    this.el.addEventListener('targetLost', () => {
+    this.el.addEventListener('xrextraslost', () => {
       if (panel)   panel.style.display = 'none';
       if (scanMsg) scanMsg.style.display = 'block';
       if (hint)    hint.style.display = 'none';
@@ -123,11 +124,11 @@ AFRAME.registerComponent('mapa-culturas', {
     const panel   = document.getElementById('panel-detalle');
     const scanMsg = document.getElementById('scanning-instruction');
 
-    this.el.addEventListener('targetFound', () => {
+    this.el.addEventListener('xrextrasfound', () => {
       if (panel)   panel.classList.add('visible');
       if (scanMsg) scanMsg.style.display = 'none';
     });
-    this.el.addEventListener('targetLost', () => {
+    this.el.addEventListener('xrextraslost', () => {
       if (panel)   panel.classList.remove('visible');
       if (scanMsg) scanMsg.style.display = 'block';
     });

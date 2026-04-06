@@ -104,6 +104,12 @@ const config = {
           to: path.join(distPath, 'image-targets'),
           noErrorOnMissing: true,
         },
+        // 8th Wall image targets (JSON + imágenes luminancia)
+        {
+          from: path.join(srcPath, 'targets'),
+          to: path.join(distPath, 'targets'),
+          noErrorOnMissing: true,
+        },
       ],
     }),
     createVirtualEntryPlugin({
@@ -141,6 +147,11 @@ const config = {
       {
         directory: path.join(srcPath, 'css'),
         publicPath: '/css',
+      },
+      // 8th Wall image targets en dev server
+      {
+        directory: path.join(srcPath, 'targets'),
+        publicPath: '/targets',
       },
     ],
     client: {

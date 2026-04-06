@@ -1,0 +1,23 @@
+{
+  "imagePath": "targets/cultura-maya_luminance.png",
+  "metadata": null,
+  "name": "cultura-maya",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 73,
+    "width": 1728,
+    "height": 2304,
+    "isRotated": true,
+    "originalWidth": 1728,
+    "originalHeight": 2450
+  },
+  "resources": {
+    "originalImage": "cultura-maya_original.png",
+    "croppedImage": "cultura-maya_cropped.png",
+    "thumbnailImage": "cultura-maya_thumbnail.png",
+    "luminanceImage": "cultura-maya_luminance.png"
+  },
+  "created": 1775441858762,
+  "updated": 1775441858762
+}

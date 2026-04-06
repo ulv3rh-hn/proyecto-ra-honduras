@@ -1,0 +1,23 @@
+{
+  "imagePath": "targets/cultura-azteca_luminance.png",
+  "metadata": null,
+  "name": "cultura-azteca",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 73,
+    "width": 1728,
+    "height": 2304,
+    "isRotated": true,
+    "originalWidth": 1728,
+    "originalHeight": 2450
+  },
+  "resources": {
+    "originalImage": "cultura-azteca_original.png",
+    "croppedImage": "cultura-azteca_cropped.png",
+    "thumbnailImage": "cultura-azteca_thumbnail.png",
+    "luminanceImage": "cultura-azteca_luminance.png"
+  },
+  "created": 1775441809405,
+  "updated": 1775441809405
+}

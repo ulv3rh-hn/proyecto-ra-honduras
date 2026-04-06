@@ -1,0 +1,23 @@
+{
+  "imagePath": "targets/cultura-zapoteca_luminance.png",
+  "metadata": null,
+  "name": "cultura-zapoteca",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 352,
+    "width": 1536,
+    "height": 2048,
+    "isRotated": false,
+    "originalWidth": 1536,
+    "originalHeight": 2752
+  },
+  "resources": {
+    "originalImage": "cultura-zapoteca_original.png",
+    "croppedImage": "cultura-zapoteca_cropped.png",
+    "thumbnailImage": "cultura-zapoteca_thumbnail.png",
+    "luminanceImage": "cultura-zapoteca_luminance.png"
+  },
+  "created": 1775441885130,
+  "updated": 1775441885130
+}

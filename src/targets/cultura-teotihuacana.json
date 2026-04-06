@@ -1,0 +1,23 @@
+{
+  "imagePath": "targets/cultura-teotihuacana_luminance.png",
+  "metadata": null,
+  "name": "cultura-teotihuacana",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 73,
+    "width": 1728,
+    "height": 2304,
+    "isRotated": true,
+    "originalWidth": 1728,
+    "originalHeight": 2450
+  },
+  "resources": {
+    "originalImage": "cultura-teotihuacana_original.png",
+    "croppedImage": "cultura-teotihuacana_cropped.png",
+    "thumbnailImage": "cultura-teotihuacana_thumbnail.png",
+    "luminanceImage": "cultura-teotihuacana_luminance.png"
+  },
+  "created": 1775441871424,
+  "updated": 1775441871424
+}
