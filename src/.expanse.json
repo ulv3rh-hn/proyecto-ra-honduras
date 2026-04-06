@@ -154,7 +154,55 @@
         "loop": true
       },
       "name": "altar_cosmico_mexica.glb",
-      "order": 4.37651574266373
+      "order": 4.37651574266373,
+      "hidden": false
+    },
+    "fe3b57a3-aa81-4129-b285-a3943ef293c9": {
+      "id": "fe3b57a3-aa81-4129-b285-a3943ef293c9",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "geometry": null,
+      "material": null,
+      "parentId": "88453035-dc0f-486d-868a-8ff7c2fda864",
+      "components": {},
+      "name": "Mapa",
+      "map": {
+        "latitude": 37.7955281,
+        "longitude": -122.3934225,
+        "targetEntity": {
+          "type": "entity",
+          "id": ""
+        },
+        "radius": 500,
+        "spawnLocations": false,
+        "useGps": true
+      },
+      "mapTheme": {
+        "landColor": "#AEC988",
+        "buildingColor": "#EFEFEA",
+        "buildingOpacity": 0.4,
+        "parkColor": "#80B063",
+        "parkingColor": "#84A172",
+        "roadColor": "#DCE1DE",
+        "sandColor": "#AC92A6",
+        "transitColor": "#F9F8C7",
+        "waterColor": "#A0D3D3"
+      },
+      "order": 5.661479621799809
     }
   },
   "spaces": {

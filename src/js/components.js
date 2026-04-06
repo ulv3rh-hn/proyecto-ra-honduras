@@ -94,34 +94,23 @@ AFRAME.registerComponent('mapa-cultura', {
     const hint     = document.getElementById('gesture-hint');
 
     this.el.addEventListener('targetFound', () => {
-      // — Datos del artefacto (parte superior del panel) —
       const elArtefacto = document.getElementById('det-artefacto');
-      const elDescripcion = document.getElementById('det-descripcion');
-      if (elArtefacto)   elArtefacto.textContent  = c.artefacto   || c.nombre;
-      if (elDescripcion) elDescripcion.textContent = c.descripcionArtefacto || '';
-
-      // — Datos históricos (parte inferior del panel) —
-      const elNombre    = document.getElementById('det-nombre');
-      const elPeriodo   = document.getElementById('det-periodo');
-      const elUbicacion = document.getElementById('det-ubicacion');
-      const elLogros    = document.getElementById('det-logros');
+      const elMeta      = document.getElementById('det-meta');
       const elDato      = document.getElementById('det-dato');
-      if (elNombre)    elNombre.textContent    = c.nombre;
-      if (elPeriodo)   elPeriodo.textContent   = c.periodo;
-      if (elUbicacion) elUbicacion.textContent = c.asentamiento;
-      if (elLogros)    elLogros.textContent    = c.logros;
+
+      if (elArtefacto) elArtefacto.textContent = c.artefacto;
+      if (elMeta)      elMeta.textContent      = `${c.nombre}  ·  ${c.periodo}`;
       if (elDato)      elDato.textContent      = c.datoInteres;
 
-      // — Animación de entrada —
-      if (panel)   { panel.classList.add('visible');    }
-      if (scanMsg) { scanMsg.style.display = 'none';    }
-      if (hint)    { hint.classList.add('visible');     }
+      if (panel)   panel.style.display = 'block';
+      if (scanMsg) scanMsg.style.display = 'none';
+      if (hint)    hint.style.display = 'block';
     });
 
     this.el.addEventListener('targetLost', () => {
-      if (panel)   { panel.classList.remove('visible'); }
-      if (scanMsg) { scanMsg.style.display = 'block';   }
-      if (hint)    { hint.classList.remove('visible');  }
+      if (panel)   panel.style.display = 'none';
+      if (scanMsg) scanMsg.style.display = 'block';
+      if (hint)    hint.style.display = 'none';
     });
   },
 });

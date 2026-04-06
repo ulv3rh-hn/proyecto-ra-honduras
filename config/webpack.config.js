@@ -127,6 +127,8 @@ const config = {
   },
   devServer: {
     allowedHosts: 'all',
+    server: 'https',
+    host: '0.0.0.0',
     static: [
       {
         directory: path.join(rootPath, 'external'),
