@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.claude/
+.vscode/
 *.baks
 .DS_Store
 Thumbs.db
@@ -8,3 +10,4 @@ proyecto-ra-mesoamerica/
 
 # Modelos 3D grandes (>100MB — exceden límite de GitHub)
 src/assets/Modelos-3d/olmec_big_head_2.glb
+ proyecto-ra-mesoamerica/

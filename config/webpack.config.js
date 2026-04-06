@@ -35,12 +35,6 @@ const config = {
       inject: false,
     }),
     new HtmlWebpackPlugin({
-      template: path.join(srcPath, 'centroamerica.html'),
-      filename: 'centroamerica.html',
-      scriptLoading: 'blocking',
-      inject: false,
-    }),
-    new HtmlWebpackPlugin({
       template: path.join(srcPath, 'culturas.html'),
       filename: 'culturas.html',
       scriptLoading: 'blocking',
@@ -55,6 +49,36 @@ const config = {
     new HtmlWebpackPlugin({
       template: path.join(srcPath, 'olmeca.html'),
       filename: 'olmeca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'maya.html'),
+      filename: 'maya.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'teotihuacana.html'),
+      filename: 'teotihuacana.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'zapoteca.html'),
+      filename: 'zapoteca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'tolteca.html'),
+      filename: 'tolteca.html',
+      scriptLoading: 'blocking',
+      inject: false,
+    }),
+    new HtmlWebpackPlugin({
+      template: path.join(srcPath, 'mixteca.html'),
+      filename: 'mixteca.html',
       scriptLoading: 'blocking',
       inject: false,
     }),
@@ -103,6 +127,8 @@ const config = {
   },
   devServer: {
     allowedHosts: 'all',
+    server: 'https',
+    host: '0.0.0.0',
     static: [
       {
         directory: path.join(rootPath, 'external'),

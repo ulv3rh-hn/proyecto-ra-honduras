@@ -1,130 +1,135 @@
 // js/components.js
 import { obtenerCultura } from './culturas.js';
-import { obtenerPais }    from './paises.js';
 
 // ─────────────────────────────────────────────────────────────────
-// Helpers HUD
+// TOUCH-ROTATE + PINCH-ZOOM — reutilizable en todas las culturas
+// Uso: <a-entity touch-rotate="baseScale: 0.08">
 // ─────────────────────────────────────────────────────────────────
-function mostrarPanel(titulo, subtitulo, campo1, campo2, campo3) {
-  const panel = document.getElementById('panel-detalle');
-  if (!panel) return;
-  document.getElementById('det-nombre').textContent     = titulo;
-  document.getElementById('det-atraccion').textContent  = subtitulo;
-  document.getElementById('det-cabecera').textContent   = campo1;
-  document.getElementById('det-poblacion').textContent  = campo2;
-  document.getElementById('det-dato').textContent       = campo3;
-  panel.style.display = 'block';
-  const scanning = document.getElementById('scanning-instruction');
-  if (scanning) scanning.style.display = 'none';
-}
+AFRAME.registerComponent('touch-rotate', {
+  schema: {
+    baseScale: { type: 'number', default: 0.08 },
+    minScale:  { type: 'number', default: 0.02 },
+    maxScale:  { type: 'number', default: 0.5  },
+  },
+  init: function () {
+    this.startX       = 0;
+    this.startY       = 0;
+    this.rotX         = 0;
+    this.rotY         = 0;
+    this.currentScale = this.data.baseScale;
+    this.lastPinchDist = null;
 
-function ocultarPanel() {
-  const panel   = document.getElementById('panel-detalle');
-  const scanning = document.getElementById('scanning-instruction');
-  if (panel)   panel.style.display   = 'none';
-  if (scanning) scanning.style.display = 'block';
-}
+    const getScale = () => {
+      const s = this.el.getAttribute('scale');
+      return s ? s.x : this.data.baseScale;
+    };
+
+    const onTouchStart = (e) => {
+      if (e.touches.length === 1) {
+        this.startX = e.touches[0].clientX;
+        this.startY = e.touches[0].clientY;
+        this.lastPinchDist = null;
+      } else if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        this.lastPinchDist = Math.hypot(dx, dy);
+        this.currentScale = getScale();
+      }
+    };
+
+    const onTouchMove = (e) => {
+      if (e.touches.length === 1 && this.lastPinchDist === null) {
+        const dx = e.touches[0].clientX - this.startX;
+        const dy = e.touches[0].clientY - this.startY;
+        this.startX = e.touches[0].clientX;
+        this.startY = e.touches[0].clientY;
+        this.rotY += dx * 0.4;
+        this.rotX += dy * 0.4;
+        this.rotX = Math.max(-80, Math.min(80, this.rotX));
+        this.el.setAttribute('rotation', `${this.rotX} ${this.rotY} 0`);
+      } else if (e.touches.length === 2 && this.lastPinchDist !== null) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist   = Math.hypot(dx, dy);
+        const factor = dist / this.lastPinchDist;
+        this.lastPinchDist = dist;
+        this.currentScale = Math.max(
+          this.data.minScale,
+          Math.min(this.data.maxScale, this.currentScale * factor)
+        );
+        this.el.setAttribute('scale',
+          `${this.currentScale} ${this.currentScale} ${this.currentScale}`
+        );
+      }
+    };
+
+    const onTouchEnd = (e) => {
+      if (e.touches.length < 2) this.lastPinchDist = null;
+    };
+
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
+    document.addEventListener('touchmove',  onTouchMove,  { passive: true });
+    document.addEventListener('touchend',   onTouchEnd,   { passive: true });
+
+    this.remove = function () {
+      document.removeEventListener('touchstart', onTouchStart);
+      document.removeEventListener('touchmove',  onTouchMove);
+      document.removeEventListener('touchend',   onTouchEnd);
+    };
+  },
+});
+
+// ─────────────────────────────────────────────────────────────────
+// MAPA-CULTURA — panel animado con historia + info del artefacto
+// Uso: <a-entity mapa-cultura="culturaId: olmeca">
+// ─────────────────────────────────────────────────────────────────
+AFRAME.registerComponent('mapa-cultura', {
+  schema: { culturaId: { type: 'string' } },
+  init: function () {
+    const c = obtenerCultura(this.data.culturaId);
+    if (!c) return;
+
+    const panel    = document.getElementById('panel-detalle');
+    const scanMsg  = document.getElementById('scanning-instruction');
+    const hint     = document.getElementById('gesture-hint');
+
+    this.el.addEventListener('targetFound', () => {
+      const elArtefacto = document.getElementById('det-artefacto');
+      const elMeta      = document.getElementById('det-meta');
+      const elDato      = document.getElementById('det-dato');
+
+      if (elArtefacto) elArtefacto.textContent = c.artefacto;
+      if (elMeta)      elMeta.textContent      = `${c.nombre}  ·  ${c.periodo}`;
+      if (elDato)      elDato.textContent      = c.datoInteres;
+
+      if (panel)   panel.style.display = 'block';
+      if (scanMsg) scanMsg.style.display = 'none';
+      if (hint)    hint.style.display = 'block';
+    });
+
+    this.el.addEventListener('targetLost', () => {
+      if (panel)   panel.style.display = 'none';
+      if (scanMsg) scanMsg.style.display = 'block';
+      if (hint)    hint.style.display = 'none';
+    });
+  },
+});
 
 // ─────────────────────────────────────────────────────────────────
 // MAPA CULTURAS — mapa mesoamericano general (varios modelos)
 // ─────────────────────────────────────────────────────────────────
 AFRAME.registerComponent('mapa-culturas', {
   init: function () {
-    this.el.addEventListener('targetFound', () => {
-      mostrarPanel(
-        '🏛️ Culturas Mesoamericanas',
-        '✨ Las 7 civilizaciones más importantes',
-        'México, Guatemala, Honduras',
-        'Del 1500 a.C. al 1521 d.C.',
-        'Toca cada modelo para más info'
-      );
-    });
-    this.el.addEventListener('targetLost', ocultarPanel);
-  }
-});
+    const panel   = document.getElementById('panel-detalle');
+    const scanMsg = document.getElementById('scanning-instruction');
 
-// ─────────────────────────────────────────────────────────────────
-// MAPA CULTURA — mapa individual de una cultura específica
-// Uso: <a-entity mapa-cultura="culturaId: mexica">
-// ─────────────────────────────────────────────────────────────────
-AFRAME.registerComponent('mapa-cultura', {
-  schema: { culturaId: { type: 'string' } },
-  init: function () {
-    const c = obtenerCultura(this.data.culturaId);
     this.el.addEventListener('targetFound', () => {
-      if (c) {
-        mostrarPanel(
-          c.nombre,
-          `✨ ${c.subtitulo || c.logros}`,
-          c.asentamiento,
-          c.periodo,
-          c.datoInteres
-        );
-      }
+      if (panel)   panel.classList.add('visible');
+      if (scanMsg) scanMsg.style.display = 'none';
     });
-    this.el.addEventListener('targetLost', ocultarPanel);
-  }
-});
-
-// ─────────────────────────────────────────────────────────────────
-// MAPA CENTROAMÉRICA — mapa con banderas (Part 1)
-// Muestra banderas de todos los países + panel general
-// ─────────────────────────────────────────────────────────────────
-AFRAME.registerComponent('mapa-centroamerica', {
-  init: function () {
-    this.el.addEventListener('targetFound', () => {
-      mostrarPanel(
-        '🌎 Centroamérica',
-        '✨ Países y sus culturas mesoamericanas',
-        'México · Guatemala · Honduras',
-        'El Salvador · Nicaragua · Costa Rica',
-        'Herencia maya y mesoamericana'
-      );
+    this.el.addEventListener('targetLost', () => {
+      if (panel)   panel.classList.remove('visible');
+      if (scanMsg) scanMsg.style.display = 'block';
     });
-    this.el.addEventListener('targetLost', ocultarPanel);
-  }
-});
-
-// ─────────────────────────────────────────────────────────────────
-// VISTA DETALLE CULTURA — para scans individuales (opcional)
-// ─────────────────────────────────────────────────────────────────
-AFRAME.registerComponent('vista-cultura', {
-  schema: { culturaId: { type: 'string' } },
-  init: function () {
-    const c = obtenerCultura(this.data.culturaId);
-    this.el.addEventListener('targetFound', () => {
-      if (c) {
-        mostrarPanel(
-          c.nombre,
-          `✨ ${c.logros}`,
-          c.asentamiento,
-          c.periodo,
-          c.datoInteres
-        );
-      }
-    });
-    this.el.addEventListener('targetLost', ocultarPanel);
-  }
-});
-
-// ─────────────────────────────────────────────────────────────────
-// VISTA DETALLE PAÍS — para scans individuales (opcional)
-// ─────────────────────────────────────────────────────────────────
-AFRAME.registerComponent('vista-pais', {
-  schema: { paisId: { type: 'string' } },
-  init: function () {
-    const p = obtenerPais(this.data.paisId);
-    this.el.addEventListener('targetFound', () => {
-      if (p) {
-        mostrarPanel(
-          p.nombre,
-          `✨ ${p.culturaAsociada}`,
-          p.capital,
-          '—',
-          p.datoInteres
-        );
-      }
-    });
-    this.el.addEventListener('targetLost', ocultarPanel);
-  }
+  },
 });
